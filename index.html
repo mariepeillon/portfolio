@@ -249,7 +249,7 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
       <h3><span>Pom'Potes <span class="mom">Moments</span></span> <i>→</i></h3><p>Stratégie de marque · projet de groupe</p>
     </a>
     <a class="card rv" href="#cuisine">
-      <div class="im"><div><img src="omakase-remorque-v4.jpg" alt="Visualisation de l'intérieur du restaurant omakase itinérant, comptoir en bois et murs verts face à un lac de Patagonie" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div></div>
+      <div class="im"><div><img src="omakase-remorque-v6.jpg" alt="Visualisation de l'intérieur du restaurant omakase itinérant, comptoir en bois et murs verts face à un lac de Patagonie" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div></div>
       <h3>Cuisine itinérante au Chili <i>→</i></h3><p>Projet entrepreneurial · en cours</p>
     </a>
   </div>
@@ -330,9 +330,9 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
 .cu .viz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:0 0 clamp(36px,5vw,60px);align-items:end}
 .cu .viz figure{margin:0;overflow:hidden}.cu .viz img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform 1s cubic-bezier(.22,1,.36,1)}
 .cu .viz figure:hover img{transform:scale(1.04)}
-.cu .viz .v2,.cu .viz .v4{transform:translateY(28px)}.cu .viz .v3,.cu .viz .v4{margin-top:30px}
+.cu .viz figure:nth-of-type(even){transform:translateY(28px)}.cu .viz figure:nth-of-type(n+3){margin-top:30px}
 .cu .viz figcaption{grid-column:1/-1;font-size:13px;color:#8a8a8a;margin-top:34px}
-@media(max-width:700px){.cu .viz{grid-template-columns:1fr}.cu .viz .v2,.cu .viz .v4{transform:none}.cu .viz figcaption{margin-top:4px}}
+@media(max-width:700px){.cu .viz{grid-template-columns:1fr}.cu .viz figure{transform:none!important;margin-top:0!important}.cu .viz figcaption{margin-top:4px}}
 .cu .pts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .cu .pts div{border:1px solid #2c2c2c;padding:22px;transition:background .3s,color .3s}
 .cu .pts div:hover{background:var(--pink);color:var(--ink)}
@@ -351,6 +351,8 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
     <figure class="flag rv"><img src="moi-chili.jpg" alt="Marie Peillon souriante, drapeau chilien sur les épaules" loading="lazy"><figcaption>Chile</figcaption></figure>
   </div>
   <div class="viz rv">
+    <figure><img src="omakase-remorque-v6.jpg" alt="Remorque omakase : îlot en bois en vague avec évier et plaque intégrés, six tabourets organiques, petit meuble et frigo jaunes, hublot de toit, platine vinyle" loading="lazy"></figure>
+    <figure><img src="omakase-remorque-v7.jpg" alt="Remorque omakase, variante plus profonde : îlot central, tabourets, frigo jaune au fond, cave à vin intégrée" loading="lazy"></figure>
     <figure class="v1"><img src="omakase-remorque-v4.jpg" alt="Intérieur de la remorque omakase : comptoir en bois brut en vague avec plaques intégrées, six tabourets organiques, meuble et frigo jaunes, cave à vin, puits de lumière carrés et vue sur un lac de Patagonie" loading="lazy"></figure>
     <figure class="v2"><img src="omakase-remorque-v5.jpg" alt="Autre vue de la remorque omakase : îlot en bois en vague avec plaque et évier, tabourets organiques, meuble et frigo jaunes, puits de lumière, platine vinyle" loading="lazy"></figure>
     <figure class="v3"><img src="omakase-remorque-v3.jpg" alt="Version précédente : comptoir en bois en vague avec plaques intégrées, six tabourets organiques, meuble et frigo jaunes, cave à vin, puits de lumière carrés" loading="lazy"></figure>
