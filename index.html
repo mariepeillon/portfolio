@@ -330,7 +330,7 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
 .cu .viz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:0 0 clamp(36px,5vw,60px);align-items:end}
 .cu .viz figure{margin:0;overflow:hidden}.cu .viz img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform 1s cubic-bezier(.22,1,.36,1)}
 .cu .viz figure:hover img{transform:scale(1.04)}
-.cu .viz figure:nth-of-type(even){transform:translateY(28px)}.cu .viz figure:nth-of-type(n+3){margin-top:30px}
+.cu .viz .ext{grid-column:1/-1;margin-bottom:18px}.cu .viz figure:not(.ext):nth-of-type(odd){transform:translateY(28px)}.cu .viz figure:nth-of-type(n+4){margin-top:30px}
 .cu .viz figcaption{grid-column:1/-1;font-size:13px;color:#8a8a8a;margin-top:34px}
 @media(max-width:700px){.cu .viz{grid-template-columns:1fr}.cu .viz figure{transform:none!important;margin-top:0!important}.cu .viz figcaption{margin-top:4px}}
 .cu .pts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -351,13 +351,14 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
     <figure class="flag rv"><img src="moi-chili.jpg" alt="Marie Peillon souriante, drapeau chilien sur les épaules" loading="lazy"><figcaption>Chile</figcaption></figure>
   </div>
   <div class="viz rv">
+    <figure class="ext"><img src="omakase-exterieur.jpg" alt="Extérieur de la remorque omakase : carrosserie vert olive et bois foncé, liseré jaune moutarde, fenêtres noires, porte en bois avec marchepied, attelée à un pick-up noir au bord d'un lac de Patagonie au coucher du soleil" loading="lazy"></figure>
     <figure><img src="omakase-remorque-v6.jpg" alt="Remorque omakase : îlot en bois en vague avec évier et plaque intégrés, six tabourets organiques, petit meuble et frigo jaunes, hublot de toit, platine vinyle" loading="lazy"></figure>
     <figure><img src="omakase-remorque-v7.jpg" alt="Remorque omakase, variante plus profonde : îlot central, tabourets, frigo jaune au fond, cave à vin intégrée" loading="lazy"></figure>
     <figure class="v1"><img src="omakase-remorque-v4.jpg" alt="Intérieur de la remorque omakase : comptoir en bois brut en vague avec plaques intégrées, six tabourets organiques, meuble et frigo jaunes, cave à vin, puits de lumière carrés et vue sur un lac de Patagonie" loading="lazy"></figure>
     <figure class="v2"><img src="omakase-remorque-v5.jpg" alt="Autre vue de la remorque omakase : îlot en bois en vague avec plaque et évier, tabourets organiques, meuble et frigo jaunes, puits de lumière, platine vinyle" loading="lazy"></figure>
     <figure class="v3"><img src="omakase-remorque-v3.jpg" alt="Version précédente : comptoir en bois en vague avec plaques intégrées, six tabourets organiques, meuble et frigo jaunes, cave à vin, puits de lumière carrés" loading="lazy"></figure>
     <figure class="v4"><img src="omakase-interieur.jpg" alt="Première version de l'intérieur : îlot en bois, frigo jaune, suspensions en ruban, grandes fenêtres sur un lac de Patagonie" loading="lazy"></figure>
-    <figcaption>Visualisation conceptuelle de l'intérieur, réalisée avec une IA d'après mon concept.</figcaption>
+    <figcaption>Visualisations conceptuelles de l'extérieur et de l'intérieur, réalisées avec une IA d'après mon concept.</figcaption>
   </div>
   <div class="proto rv">
     <p class="pk">Prototype 3D · remorque et pick-up</p>
