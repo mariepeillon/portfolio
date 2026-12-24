@@ -436,9 +436,9 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
   const big=$('#big'),pola=$('#tete')||document.createElement('i');let bw=0,bh=0;
   const padPx=()=>Math.min(36,Math.max(16,innerWidth*.03));
   function fit(){
-    big.style.transform='none';big.style.fontSize='100px';
+    big.style.transform='none';big.style.letterSpacing='0';big.style.fontSize='100px';
     const w=big.getBoundingClientRect().width,pad=padPx();
-    big.style.fontSize=(100*(innerWidth-2*pad)*(innerWidth<700?1:.68)/w)+'px';
+    big.style.letterSpacing='0';const T=innerWidth-2*pad,F0=100*T/w*(innerWidth<700?1:.7);big.style.fontSize=F0+'px';{const w2=big.getBoundingClientRect().width;big.style.letterSpacing=Math.max(0,(T-w2)/9)+'px'}
     const r=big.getBoundingClientRect();bw=r.width;bh=r.height;
     {const F=parseFloat(big.style.fontSize),rg=document.createRange(),t=big.firstChild;rg.setStart(t,7);rg.setEnd(t,8);const q=rg.getBoundingClientRect(),cx=(q.left+q.width/2-r.left)/F;pola.style.left=(cx-.46)+'em'}
     root.style.setProperty('--bh',bh+'px');update();
