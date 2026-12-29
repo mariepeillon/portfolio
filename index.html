@@ -364,7 +364,7 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
     </div>
   </div>
 </section>
-<div class="lb" id="lb" role="dialog" aria-label="Photo agrandie"><div><img id="lbi" alt=""><p id="lbt"></p></div></div>
+<div class="lb" id="lb" role="dialog" aria-label="Photo agrandie"><div><img id="lbi" alt=""></div></div>
 
 <style>
 .proj{background:var(--night);color:#fff;padding:0 0 clamp(80px,10vw,140px)}
@@ -583,7 +583,7 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
   $('#cks').innerHTML=items.map(([t,h])=>`<a class="ck" href="${h}" aria-label="${t}"><span class="w"><span>Click</span><span class="alt">${t}</span></span></a>`).join('');
 
   const lb=$('#lb'),pim=[...document.querySelectorAll('.pg-grid img')];let cur=-1;
-  const show=i=>{cur=(i+pim.length)%pim.length;const im=pim[cur];$('#lbi').src=im.src;$('#lbi').classList.toggle('bw',!!im.closest('.bw'));$('#lbi').alt=im.alt;$('#lbt').textContent=im.alt;lb.classList.add('on')};
+  const show=i=>{cur=(i+pim.length)%pim.length;const im=pim[cur];$('#lbi').src=im.src;$('#lbi').classList.toggle('bw',!!im.closest('.bw'));$('#lbi').alt=im.alt;lb.classList.add('on')};
   pim.forEach((im,i)=>im.addEventListener('click',()=>show(i)));
   lb.addEventListener('click',()=>lb.classList.remove('on'));
   addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
