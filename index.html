@@ -143,17 +143,26 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
 
 
 <style>
-.ph.st{padding:0;background:var(--sab);position:relative}
-.st-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
-.st-hd{text-align:center;padding:clamp(70px,10svh,110px) 20px clamp(14px,2.5svh,26px)}
-.st-hd h2{font:400 clamp(56px,11vw,170px)/.85 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
-.st-hd p{font:400 clamp(17px,1.6vw,22px)/1.3 var(--hand);margin:12px 0 0}
-.st-track{position:relative;margin-bottom:clamp(16px,3svh,30px)}
-.st-c{position:absolute;left:0;top:0;height:100%;width:var(--cw);margin:0;overflow:hidden;background:#222;box-shadow:-10px 0 24px rgba(0,0,0,.18);will-change:transform;cursor:zoom-in}
-.st-c img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
-.st-c:hover img{transform:scale(1.04)}
-.st-c figcaption{position:absolute;left:14px;bottom:12px;right:14px;font:400 clamp(18px,1.7vw,26px)/1.1 var(--hand);color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7);transition:opacity .3s}
-.st-c.stk figcaption{opacity:0}
+.pg{background:var(--sab);padding:clamp(70px,9vw,130px) 0 clamp(60px,8vw,120px)}
+.pg-top{text-align:center;padding:0 20px;margin-bottom:clamp(50px,8vw,120px)}
+.pg-top h2{font:400 clamp(56px,11vw,170px)/.85 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+.pg-top p{font:400 clamp(17px,1.6vw,22px)/1.3 var(--hand);margin:14px 0 26px}
+.pg-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;max-width:1100px;margin:0 auto}
+.pg-nav a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border:1.5px solid var(--ink);border-radius:999px;font:500 14px Inter,sans-serif;color:inherit;text-decoration:none;transition:background .25s,color .25s}
+.pg-nav a i{width:14px;height:14px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.pg-nav a sup{font-size:10px;opacity:.6}
+.pg-nav a:hover,.pg-nav a:focus-visible{background:var(--ink);color:var(--sab);outline:none}
+.pg-cat{padding:0 clamp(16px,4vw,64px);margin-bottom:clamp(70px,9vw,150px);scroll-margin-top:30px}
+.pg-hd{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(24px,4vw,56px);border-bottom:1.5px solid currentColor;padding-bottom:10px}
+.pg-hd h3{font:400 clamp(44px,7vw,110px)/.9 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;display:flex;align-items:center;gap:.25em}
+.pg-hd h3::before{content:"";width:.42em;height:.42em;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.pg-hd span{margin-left:auto;font:400 clamp(17px,1.5vw,22px) var(--hand)}
+.pg-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(14px,2vw,32px);row-gap:clamp(28px,3.2vw,56px);align-items:start}
+.pg-grid figure{grid-column:var(--c)/span var(--s);margin:calc(var(--m)*1vw) 0 0;cursor:zoom-in}
+.pg-grid img{display:block;width:100%;height:auto;background:#d9c6a8;transition:transform .7s cubic-bezier(.22,1,.36,1),box-shadow .7s}
+.pg-grid figure:hover img{transform:translateY(-6px);box-shadow:0 22px 40px -18px rgba(59,36,24,.45)}
+.pg-grid figcaption{font:500 11px/1 Inter,sans-serif;letter-spacing:.12em;margin-top:10px;opacity:.55}
+@media(max-width:700px){.pg-grid{display:block;columns:2;column-gap:12px}.pg-grid figure{break-inside:avoid;margin:0 0 20px}.pg-grid figure:nth-child(1){margin-top:0}.pg-grid figure:nth-child(5n+2){padding-top:34px}.pg-grid figure:nth-child(7n+4){padding:0 14px}.pg-grid figcaption{font-size:9px;margin-top:6px}}
 .ph{background:var(--sab);padding:clamp(60px,8vw,110px) 0}
 .ph .hd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .ph h2{font:400 clamp(56px,9vw,130px)/.9 Anton,Impact,sans-serif;text-transform:uppercase}
@@ -180,118 +189,163 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:none;place-items:center;padding:24px;cursor:zoom-out}
 .lb.on{display:grid}.lb img{max-width:100%;max-height:86vh}.lb p{color:#fff;text-align:center;margin:12px 0 0}
 </style>
-<section class="ph st" id="photo">
-  <div class="st-pin">
-    <div class="st-hd"><h2 class="rv">Photographie</h2><p class="rv">Une sélection de mes photos, entre Paris, le Chili et l'Argentine.<br>Descends pour les faire défiler.</p></div>
-    <div class="st-track" id="track" aria-label="Photos">
-      <figure class="st-c"><img src="nb-facade-metro.jpg" alt="Façade haussmannienne et enseigne de métro parisien, en noir et blanc" loading="lazy"><figcaption>Noir &amp;&nbsp;blanc</figcaption></figure>
-      <figure class="st-c"><img src="nb-portrait-duo.jpg" alt="Portrait de deux amies qui rient, en noir et blanc" style="object-position:center 35%" loading="lazy"></figure>
-      <figure class="st-c"><img src="couleur-coupole.jpg" alt="Coupole dorée sous un ciel bleu à Paris" style="object-position:72% 50%" loading="lazy"><figcaption>Couleur</figcaption></figure>
-      <figure class="st-c"><img src="detail-rue-de-seine.jpg" alt="Angle de la rue de Seine avec plaques de rue et mosaïque étoile" loading="lazy"><figcaption>Détails</figcaption></figure>
-      <figure class="st-c"><img src="instant-cormoran-seine.jpg" alt="Cormoran posé sur une branche au bord de la Seine, encadré par les arbres" style="object-position:center 55%" loading="lazy"><figcaption>Instants</figcaption></figure>
-      <figure class="st-c"><img src="archi-deux-facades.jpg" alt="Deux immeubles haussmanniens qui se font face sous un ciel gris" loading="lazy"><figcaption>Lever les yeux</figcaption></figure>
-      <figure class="st-c"><img src="archi-sainte-chapelle.jpg" alt="Flèche de la Sainte-Chapelle en silhouette sur un ciel gris" style="object-position:40% 50%" loading="lazy"></figure>
-      <figure class="st-c"><img src="archi-clocher-oiseau.jpg" alt="Clocher gothique avec un oiseau posé sur une croix de pierre" style="object-position:45% 40%" loading="lazy"></figure>
-      <figure class="st-c"><img src="nuit-metro-ligne4.jpg" alt="Couloir courbe du métro ligne 4 éclairé par des lampes rondes" loading="lazy"><figcaption>La nuit</figcaption></figure>
-      <figure class="st-c"><img src="nuit-clocher.jpg" alt="Clocher éclairé dans la nuit noire" style="object-position:center 60%" loading="lazy"></figure>
-      <figure class="st-c"><img src="amis-bisous.jpg" alt="Un ami qui sourit, embrassé sur les deux joues par deux autres amis" loading="lazy"><figcaption>Entre amis</figcaption></figure>
-      <figure class="st-c"><img src="amis-pointe.jpg" alt="Un ami qui pointe l'objectif du doigt, de nuit" style="object-position:center 40%" loading="lazy"></figure>
-      <figure class="st-c"><img src="amis-bagues.jpg" alt="Un ami montre ses mains couvertes de bagues dorées" style="object-position:center 40%" loading="lazy"></figure>
-      <figure class="st-c"><img src="rue-notre-dame.jpg" alt="Notre-Dame de Paris au coucher du soleil, ciel bleu et rose" loading="lazy"><figcaption>Couleurs de rue</figcaption></figure>
-      <figure class="st-c"><img src="rue-velo.jpg" alt="Vélo peint de taches de couleurs pendant un défilé" loading="lazy"></figure>
-      <figure class="st-c"><img src="rue-fleur-mosaique.jpg" alt="Mosaïque en pixels d'une fleur souriante sur un mur parisien" style="object-position:60% 60%" loading="lazy"></figure>
-      <figure class="st-c"><img src="ba-bus-40.jpg" alt="Ancien autobus vert et chrome de la ligne 40 à Buenos Aires" loading="lazy"><figcaption>Buenos Aires</figcaption></figure>
-      <figure class="st-c"><img src="ba-palacio-barolo.jpg" alt="Tour sculptée du Palacio Barolo sous un ciel gris" loading="lazy"></figure>
-      <figure class="st-c"><img src="ba-congreso.jpg" alt="Coupole verte du Congrès national argentin" style="object-position:center 30%" loading="lazy"></figure>
-      <figure class="st-c"><img src="ba-basilica.jpg" alt="Façade dorée de la basilique Nuestra Señora de la Merced" style="object-position:center 60%" loading="lazy"></figure>
-      <figure class="st-c"><img src="pm-voilier.jpg" alt="Voilier amarré devant les tours éclairées de Puerto Madero, la nuit" style="object-position:70% 60%" loading="lazy"><figcaption>Puerto Madero</figcaption></figure>
-      <figure class="st-c"><img src="pm-pont.jpg" alt="Puente de la Mujer illuminé au-dessus de l'eau, la nuit" style="object-position:40% 60%" loading="lazy"></figure>
-      <figure class="st-c"><img src="pm-terrasse.jpg" alt="Terrasse flottante couverte de guirlandes lumineuses face au Puente de la Mujer" style="object-position:center 70%" loading="lazy"></figure>
-      <figure class="st-c"><img src="boca-maisons.jpg" alt="Maisons en tôle peintes de couleurs vives à La Boca" loading="lazy"><figcaption>La Boca</figcaption></figure>
-      <figure class="st-c"><img src="boca-mural.jpg" alt="Fresque murale « La Boca » avec un visage et un bob bleu" style="object-position:center 40%" loading="lazy"></figure>
-      <figure class="st-c"><img src="boca-pieds.jpg" alt="Fresque murale de grands pieds posés sur un ballon de football" style="object-position:center 70%" loading="lazy"></figure>
-      <figure class="st-c"><img src="igu-arc-en-ciel.jpg" alt="Chutes d'Iguazú avec un arc-en-ciel au-dessus de l'eau" loading="lazy"><figcaption>Iguazú</figcaption></figure>
-      <figure class="st-c"><img src="igu-chute.jpg" alt="Mur d'eau des chutes d'Iguazú sous un ciel bleu" loading="lazy"></figure>
-      <figure class="st-c"><img src="igu-gorge.jpg" alt="Bord des chutes d'Iguazú, l'eau qui plonge dans la brume" loading="lazy"></figure>
-      <figure class="st-c"><img src="route-tropique.jpg" alt="Une amie bras levés sous le panneau du Tropique du Capricorne, route 23 au Chili" loading="lazy"><figcaption>Sur la route</figcaption></figure>
-      <figure class="st-c"><img src="route-lagune.jpg" alt="Une amie, mains sur la tête et bouche bée, devant une lagune de l'Atacama" style="object-position:50% 45%" loading="lazy"></figure>
-      <figure class="st-c"><img src="route-desert-salut.jpg" alt="Une amie qui salue de la main, seule au milieu du désert d'Atacama" style="object-position:48% 60%" loading="lazy"></figure>
-      <figure class="st-c"><img src="voyage-iguazu-visiere.jpg" alt="Une amie, l'air émerveillé, main en visière devant les chutes d'Iguazú" loading="lazy"></figure>
-      <figure class="st-c"><img src="alti-eglise.jpg" alt="Clocher blanchi à la chaux d'une église de l'Altiplano sous un ciel gris" loading="lazy"><figcaption>Altiplano</figcaption></figure>
-      <figure class="st-c"><img src="alti-volcan-roches.jpg" alt="Volcan enneigé au-dessus de roches rouges arrondies" loading="lazy"></figure>
-      <figure class="st-c"><img src="alti-lagune-volcans.jpg" alt="Lagune bleue au pied de deux volcans enneigés, herbes dorées au premier plan" loading="lazy"></figure>
-      <figure class="st-c"><img src="alti-desert-croix.jpg" alt="Désert de l'Atacama sous un ciel chargé, petite croix blanche au loin" loading="lazy"></figure>
-      <figure class="st-c"><img src="portrait-bottes.jpg" alt="Une amie assise sur un quai la nuit, bottes de cow-boy rouges et gilet à carreaux" loading="lazy"><figcaption>Portraits</figcaption></figure>
-      <figure class="st-c"><img src="portrait-route.jpg" alt="Une amie qui fait l'avion au milieu d'une route déserte de l'Atacama" loading="lazy"></figure>
-      <figure class="st-c"><img src="portrait-capuche.jpg" alt="Un ami encapuchonné face au vent, devant une lagune et les montagnes" loading="lazy"></figure>
-      <figure class="st-c"><img src="portrait-yeux.jpg" alt="Gros plan sur les yeux bleus d'un ami, visage couvert par une cagoule noire et un bonnet vert" loading="lazy"></figure>
-      <figure class="st-c"><img src="portrait-lac.jpg" alt="Une amie souriante en capuche devant un lac gelé et des collines enneigées" loading="lazy"></figure>
-      <figure class="st-c"><img src="portrait-eglise.jpg" alt="Deux amies serrées l'une contre l'autre devant une église blanche" loading="lazy"></figure>
-      <figure class="st-c"><img src="portrait-maillot-rouge.jpg" alt="Un ami en maillot de football rouge sur fond de ciel au coucher du soleil" loading="lazy"></figure>
-      <figure class="st-c"><img src="portrait-maillot-jaune.jpg" alt="Un ami en maillot jaune, la main sur la hanche, en contre-plongée sur un ciel pommelé" loading="lazy"></figure>
-      <figure class="st-c"><img src="ville-santiago.jpg" alt="Santiago du Chili et la cordillère enneigée au-dessus de la brume" loading="lazy"><figcaption>Villes</figcaption></figure>
-      <figure class="st-c"><img src="ville-boca.jpg" alt="Façade colorée de La Boca à contre-jour, drapeau argentin au sommet" loading="lazy"></figure>
-      <figure class="st-c"><img src="ville-cameleon.jpg" alt="Fresque de caméléon multicolore couverte de signatures" loading="lazy"></figure>
-      <figure class="st-c"><img src="ville-grande-roue.jpg" alt="Grande roue illuminée la nuit derrière un banc en bois" loading="lazy"></figure>
-      <figure class="st-c"><img src="ville-heure-bleue.jpg" alt="Ciel rose et bleu au crépuscule au-dessus d'un fleuve et d'immeubles" loading="lazy"></figure>
-      <figure class="st-c"><img src="porq-plage.jpg" alt="Petit chien sur une plage de sable de Porquerolles, bateaux dans la crique" loading="lazy"><figcaption>Porquerolles</figcaption></figure>
-      <figure class="st-c"><img src="porq-calanque.jpg" alt="Eau turquoise transparente vue du haut d'une falaise, voilier au loin" loading="lazy"></figure>
-      <figure class="st-c"><img src="porq-panneau.jpg" alt="Panneau d'entrée de Porquerolles sous les palmiers" loading="lazy"></figure>
-      <figure class="st-c"><img src="porq-piscine.jpg" alt="Piscine bordée de bois sous de grands arbres, parasols blancs" loading="lazy"></figure>
-      <figure class="st-c"><img src="lignes-allee.jpg" alt="Allée de gravier bordée d'un muret en pierre sèche et de pins parasols" loading="lazy"><figcaption>Lignes</figcaption></figure>
-      <figure class="st-c"><img src="lignes-pavillon.jpg" alt="Pavillon blanc à colonnes reflété dans un bassin d'eau calme" loading="lazy"></figure>
-      <figure class="st-c"><img src="lignes-escalier.jpg" alt="Escalier blanc avec une œuvre en fil noir qui se ramifie comme un arbre" loading="lazy"></figure>
-      <figure class="st-c"><img src="lignes-miroir.jpg" alt="Silhouette photographiant son reflet dans un miroir brisé aux teintes violettes" loading="lazy"></figure>
-      <figure class="st-c"><img src="lignes-quai.jpg" alt="Quai de gare souterrain désert, un train rouge et blanc qui s'enfonce dans la courbe" loading="lazy"></figure>
-      <figure class="st-c"><img src="azur-rochers.jpg" alt="Deux amis debout sur les rochers face à la mer bleue" loading="lazy"><figcaption>Côte d'Azur</figcaption></figure>
-      <figure class="st-c"><img src="azur-cabane.jpg" alt="Cabane en bois flotté sur une plage de galets, l'Esterel au loin" loading="lazy"></figure>
-      <figure class="st-c"><img src="azur-baigneuses.jpg" alt="Deux baigneuses dans une crique entre les rochers, sous les branches d'un pin" loading="lazy"></figure>
-      <figure class="st-c"><img src="azur-rocher-seul.jpg" alt="Silhouette assise seule au bord d'un rocher, face aux bateaux" loading="lazy"></figure>
-      <figure class="st-c"><img src="azur-pin.jpg" alt="Pin parasol tordu vu en contre-plongée sur le ciel bleu" loading="lazy"></figure>
-      <figure class="st-c"><img src="azur-etang.jpg" alt="Étang bordé de pins, des aigrettes sur un îlot" loading="lazy"></figure>
-      <figure class="st-c"><img src="azur-villa.jpg" alt="Maison en pierre avec une tourelle, entre les cyprès" loading="lazy"></figure>
-      <figure class="st-c"><img src="azur-helico.jpg" alt="Hélicoptère minuscule au-dessus d'une mer grise et calme" loading="lazy"><figcaption>Gris perle</figcaption></figure>
-      <figure class="st-c"><img src="azur-bateau.jpg" alt="Bateau qui trace une courbe d'écume sur une mer gris argent" loading="lazy"></figure>
-      <figure class="st-c"><img src="orage-arc-en-ciel.jpg" alt="Arc-en-ciel sur un ciel d'orage au-dessus d'une maison blanche" loading="lazy"></figure>
-      <figure class="st-c"><img src="gris-yacht.jpg" alt="Yacht blanc seul sur une mer grise qui se fond dans le ciel" loading="lazy"></figure>
-      <figure class="st-c"><img src="monaco-musee.jpg" alt="Façade de la cathédrale de Monaco et un palmier dans le vent" loading="lazy"><figcaption>Monaco</figcaption></figure>
-      <figure class="st-c"><img src="monaco-cathedrale.jpg" alt="Angle sculpté d'un bâtiment monégasque en contre-plongée" loading="lazy"></figure>
-      <figure class="st-c"><img src="monaco-horloge.jpg" alt="Tour crénelée avec une horloge sous un ciel d'orage" loading="lazy"></figure>
-      <figure class="st-c"><img src="portrait-monaco.jpg" alt="Une amie souriante devant le port de Monaco" loading="lazy"></figure>
-      <figure class="st-c"><img src="monaco-facade.jpg" alt="Façade Belle Époque blanche aux stores rayés et balcons en fer forgé" loading="lazy"></figure>
-      <figure class="st-c"><img src="monaco-yachts.jpg" alt="Yachts amarrés côte à côte dans le port, vus d'en haut" loading="lazy"></figure>
-      <figure class="st-c"><img src="monaco-piscine.jpg" alt="Piscine carrée aux parasols blancs posée sur la mer, au pied d'un immeuble" loading="lazy"></figure>
-      <figure class="st-c"><img src="monaco-mareterra.jpg" alt="Immeuble blanc aux lamelles sur une jetée, sous un ciel d'orage" loading="lazy"></figure>
-      <figure class="st-c"><img src="table-saint-jacques.jpg" alt="Carpaccio de Saint-Jacques à la mangue, passion et grenade dans un plat bleu et blanc" loading="lazy"><figcaption>À table</figcaption></figure>
-      <figure class="st-c"><img src="table-facade.jpg" alt="Devanture peinte d'un restaurant latino, menus dessinés à la main" loading="lazy"></figure>
-      <figure class="st-c"><img src="portrait-sourires.jpg" alt="Deux amies qui rient joue contre joue un soir de fête" loading="lazy"></figure>
-      <figure class="st-c"><img src="pacifique-san-antonio.jpg" alt="Bateaux de pêche jaunes et rouges au mouillage dans le port de San Antonio, ciel gris" loading="lazy"><figcaption>Pacifique</figcaption></figure>
-      <figure class="st-c"><img src="pacifique-cactus.jpg" alt="Coucher de soleil rouge sur l'océan, rochers et cactus en contre-jour" loading="lazy"></figure>
-      <figure class="st-c"><img src="pacifique-plage.jpg" alt="Ciel rose et orange en feu au-dessus d'une plage de sable sombre" loading="lazy"></figure>
-      <figure class="st-c"><img src="pacifique-valparaiso.jpg" alt="Valparaíso à l'heure bleue, église éclairée et maisons colorées des collines" loading="lazy"></figure>
-      <figure class="st-c"><img src="eau-raie-sable.jpg" alt="Raie posée sur le sable dans une eau peu profonde et laiteuse" loading="lazy"><figcaption>Sous la surface</figcaption></figure>
-      <figure class="st-c"><img src="eau-corail.jpg" alt="Corail cerveau en forme de sphère au milieu des herbiers" loading="lazy"></figure>
-      <figure class="st-c"><img src="eau-requin.jpg" alt="Requin-nourrice qui glisse au-dessus d'un herbier turquoise" loading="lazy"></figure>
-      <figure class="st-c"><img src="eau-tortue.jpg" alt="Tortue verte qui broute l'herbier sur un fond de sable blanc" loading="lazy"></figure>
-      <figure class="st-c"><img src="eau-raie.jpg" alt="Raie à moitié enfouie dans le sable, vue d'au-dessus" loading="lazy"></figure>
-      <figure class="st-c"><img src="ciel-mangrove.jpg" alt="Îlots de mangrove dans une eau turquoise, vus d'avion" loading="lazy"><figcaption>Vu du ciel</figcaption></figure>
-      <figure class="st-c"><img src="ciel-recif.jpg" alt="Barrière de corail vue d'avion, la ligne blanche des vagues entre deux bleus" loading="lazy"></figure>
-      <figure class="st-c"><img src="volcan-jour.jpg" alt="Volcan en éruption sous un ciel bleu limpide, panache de cendres au sommet" loading="lazy"><figcaption>Volcans</figcaption></figure>
-      <figure class="st-c"><img src="volcan-soleil.jpg" alt="Soleil couchant entre trois cônes volcaniques en silhouette" loading="lazy"></figure>
-      <figure class="st-c"><img src="volcan-rose.jpg" alt="Panache rose au sommet du volcan, aube pastel au-dessus de la plaine" loading="lazy"></figure>
-      <figure class="st-c"><img src="volcan-crepuscule.jpg" alt="Colonne de cendres grise au-dessus du cratère, horizon orangé" loading="lazy"></figure>
-      <figure class="st-c"><img src="volcan-nuit.jpg" alt="Lave rouge qui coule du cratère sous un ciel étoilé, lumières de la vallée" loading="lazy"></figure>
-      <figure class="st-c"><img src="volcan-silhouette.jpg" alt="Silhouette noire du volcan au-dessus d'une mer de nuages au crépuscule" loading="lazy"></figure>
-      <figure class="st-c"><img src="volcan-nuage.jpg" alt="Nuage d'orage éclairé d'orange par les derniers rayons" loading="lazy"></figure>
-      <figure class="st-c"><img src="volcan-dore.jpg" alt="Nuage doré qui s'échappe de la pointe du volcan" loading="lazy"></figure>
-      <figure class="st-c"><img src="volcan-chien.jpg" alt="Chien aux grandes oreilles sur le sentier, entre les pins" loading="lazy"></figure>
-      <figure class="st-c"><img src="volcan-croix.jpg" alt="Croix en bois en contre-jour devant un volcan coiffé de nuages roses" loading="lazy"></figure>
-      <figure class="st-c"><img src="bresil-ilha-grande.jpg" alt="Panneaux colorés « mais amor, mais sol » et barque rouge dans la forêt d'Ilha Grande" loading="lazy"><figcaption>Brésil</figcaption></figure>
-      <figure class="st-c"><img src="bresil-baie.jpg" alt="Baie d'Ilha Grande sous les nuages, une barque blanche sur l'eau verte" loading="lazy"></figure>
-      <figure class="st-c"><img src="bresil-christ.jpg" alt="Christ Rédempteur bras ouverts en contre-plongée dans un ciel nuageux" loading="lazy"></figure>
-      <figure class="st-c"><img src="bresil-selaron.jpg" alt="Détail des mosaïques de l'Escadaria Selarón (œuvre de Jorge Selarón) aux couleurs du drapeau brésilien" loading="lazy"></figure>
-      <figure class="st-c"><img src="bresil-collines.jpg" alt="Collines verdoyantes de Rio, maisons accrochées à la pente" loading="lazy"></figure>
-      <figure class="st-c"><img src="bresil-colorida.jpg" alt="Mur de céramiques rouges « Colorida » de Jorge Selarón devant une façade jaune" loading="lazy"></figure>
+<section class="ph pg" id="photo">
+  <div class="pg-top">
+    <h2 class="rv">Photographie</h2>
+    <p class="rv">Une sélection de mes photos, rangées par couleur. Clique sur une photo pour l'agrandir.</p>
+    <nav class="pg-nav rv" aria-label="Catégories de photos"><a href="#ph-bleu" style="--sw:#3d6fb6"><i></i>Bleu<sup>13</sup></a><a href="#ph-turquoise" style="--sw:#2fb3a6"><i></i>Turquoise<sup>13</sup></a><a href="#ph-vert" style="--sw:#4f7a3a"><i></i>Vert<sup>10</sup></a><a href="#ph-beige" style="--sw:#c9ad86"><i></i>Beige<sup>16</sup></a><a href="#ph-rose" style="--sw:#f4a6c8"><i></i>Rose<sup>7</sup></a><a href="#ph-rouge" style="--sw:#c8331f"><i></i>Rouge<sup>11</sup></a><a href="#ph-nuit" style="--sw:#1d2340"><i></i>Nuit<sup>8</sup></a><a href="#ph-gris" style="--sw:#9a9a96"><i></i>Gris<sup>15</sup></a><a href="#ph-portraits" style="--sw:#6b1a26"><i></i>Portraits<sup>15</sup></a></nav>
+  </div>
+  <div class="pg-cat" id="ph-bleu" style="--sw:#3d6fb6">
+    <div class="pg-hd rv"><h3>Bleu</h3><span>13 photos</span></div>
+    <div class="pg-grid">
+      <figure class="rv" style="--c:1;--s:4;--m:0;--mc:1;--ms:5"><img src="couleur-coupole.jpg" alt="Coupole dorée sous un ciel bleu à Paris" width="1800" height="1200" loading="lazy"><figcaption>BL·01</figcaption></figure>
+      <figure class="rv" style="--c:6;--s:3;--m:5;--mc:3;--ms:4"><img src="igu-arc-en-ciel.jpg" alt="Chutes d'Iguazú avec un arc-en-ciel au-dessus de l'eau" width="1050" height="1400" loading="lazy"><figcaption>BL·02</figcaption></figure>
+      <figure class="rv" style="--c:10;--s:3;--m:1;--mc:1;--ms:4"><img src="igu-chute.jpg" alt="Mur d'eau des chutes d'Iguazú sous un ciel bleu" width="1050" height="1400" loading="lazy"><figcaption>BL·03</figcaption></figure>
+      <figure class="rv" style="--c:2;--s:3;--m:3;--mc:3;--ms:4"><img src="igu-gorge.jpg" alt="Bord des chutes d'Iguazú, l'eau qui plonge dans la brume" width="1050" height="1400" loading="lazy"><figcaption>BL·04</figcaption></figure>
+      <figure class="rv" style="--c:8;--s:3;--m:0;--mc:1;--ms:4"><img src="route-tropique.jpg" alt="Une amie bras levés sous le panneau du Tropique du Capricorne, route 23 au Chili" width="1050" height="1400" loading="lazy"><figcaption>BL·05</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:3;--m:4;--mc:3;--ms:4"><img src="ville-santiago.jpg" alt="Santiago du Chili et la cordillère enneigée au-dessus de la brume" width="1050" height="1400" loading="lazy"><figcaption>BL·06</figcaption></figure>
+      <figure class="rv" style="--c:5;--s:4;--m:0;--mc:1;--ms:5"><img src="ville-boca.jpg" alt="Façade colorée de La Boca à contre-jour, drapeau argentin au sommet" width="1400" height="1050" loading="lazy"><figcaption>BL·07</figcaption></figure>
+      <figure class="rv" style="--c:10;--s:3;--m:6;--mc:3;--ms:4"><img src="porq-panneau.jpg" alt="Panneau d'entrée de Porquerolles sous les palmiers" width="1050" height="1400" loading="lazy"><figcaption>BL·08</figcaption></figure>
+      <figure class="rv" style="--c:4;--s:6;--m:0;--mc:1;--ms:5"><img src="lignes-allee.jpg" alt="Allée de gravier bordée d'un muret en pierre sèche et de pins parasols" width="1400" height="1050" loading="lazy"><figcaption>BL·09</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:4;--m:2;--mc:2;--ms:5"><img src="azur-pin.jpg" alt="Pin parasol tordu vu en contre-plongée sur le ciel bleu" width="1400" height="933" loading="lazy"><figcaption>BL·10</figcaption></figure>
+      <figure class="rv" style="--c:6;--s:3;--m:6;--mc:1;--ms:4"><img src="volcan-jour.jpg" alt="Volcan en éruption sous un ciel bleu limpide, panache de cendres au sommet" width="1050" height="1400" loading="lazy"><figcaption>BL·11</figcaption></figure>
+      <figure class="rv" style="--c:10;--s:3;--m:0;--mc:3;--ms:4"><img src="volcan-dore.jpg" alt="Nuage doré qui s'échappe de la pointe du volcan" width="1050" height="1400" loading="lazy"><figcaption>BL·12</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:3;--m:0;--mc:1;--ms:4"><img src="bresil-christ.jpg" alt="Christ Rédempteur bras ouverts en contre-plongée dans un ciel nuageux" width="1050" height="1400" loading="lazy"><figcaption>BL·13</figcaption></figure>
+    </div>
+  </div>
+  <div class="pg-cat" id="ph-turquoise" style="--sw:#2fb3a6">
+    <div class="pg-hd rv"><h3>Turquoise</h3><span>13 photos</span></div>
+    <div class="pg-grid">
+      <figure class="rv" style="--c:1;--s:4;--m:4;--mc:1;--ms:5"><img src="porq-plage.jpg" alt="Petit chien sur une plage de sable de Porquerolles, bateaux dans la crique" width="1400" height="1050" loading="lazy"><figcaption>TU·01</figcaption></figure>
+      <figure class="rv" style="--c:5;--s:4;--m:0;--mc:2;--ms:5"><img src="porq-calanque.jpg" alt="Eau turquoise transparente vue du haut d'une falaise, voilier au loin" width="1400" height="1050" loading="lazy"><figcaption>TU·02</figcaption></figure>
+      <figure class="rv" style="--c:9;--s:4;--m:6;--mc:1;--ms:5"><img src="porq-piscine.jpg" alt="Piscine bordée de bois sous de grands arbres, parasols blancs" width="1400" height="1050" loading="lazy"><figcaption>TU·03</figcaption></figure>
+      <figure class="rv" style="--c:4;--s:6;--m:0;--mc:2;--ms:5"><img src="azur-rochers.jpg" alt="Deux amis debout sur les rochers face à la mer bleue" width="1400" height="933" loading="lazy"><figcaption>TU·04</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:4;--m:2;--mc:1;--ms:5"><img src="azur-cabane.jpg" alt="Cabane en bois flotté sur une plage de galets, l'Esterel au loin" width="1400" height="933" loading="lazy"><figcaption>TU·05</figcaption></figure>
+      <figure class="rv" style="--c:6;--s:4;--m:6;--mc:2;--ms:5"><img src="azur-baigneuses.jpg" alt="Deux baigneuses dans une crique entre les rochers, sous les branches d'un pin" width="1400" height="933" loading="lazy"><figcaption>TU·06</figcaption></figure>
+      <figure class="rv" style="--c:9;--s:4;--m:0;--mc:1;--ms:5"><img src="azur-rocher-seul.jpg" alt="Silhouette assise seule au bord d'un rocher, face aux bateaux" width="1400" height="1050" loading="lazy"><figcaption>TU·07</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:5;--m:0;--mc:2;--ms:5"><img src="eau-corail.jpg" alt="Corail cerveau en forme de sphère au milieu des herbiers" width="1400" height="1050" loading="lazy"><figcaption>TU·08</figcaption></figure>
+      <figure class="rv" style="--c:7;--s:4;--m:4;--mc:1;--ms:5"><img src="eau-requin.jpg" alt="Requin-nourrice qui glisse au-dessus d'un herbier turquoise" width="1400" height="1225" loading="lazy"><figcaption>TU·09</figcaption></figure>
+      <figure class="rv" style="--c:9;--s:4;--m:0;--mc:2;--ms:5"><img src="eau-tortue.jpg" alt="Tortue verte qui broute l'herbier sur un fond de sable blanc" width="1400" height="1050" loading="lazy"><figcaption>TU·10</figcaption></figure>
+      <figure class="rv" style="--c:2;--s:4;--m:0;--mc:1;--ms:5"><img src="eau-raie.jpg" alt="Raie à moitié enfouie dans le sable, vue d'au-dessus" width="1400" height="1050" loading="lazy"><figcaption>TU·11</figcaption></figure>
+      <figure class="rv" style="--c:6;--s:3;--m:3;--mc:3;--ms:4"><img src="ciel-mangrove.jpg" alt="Îlots de mangrove dans une eau turquoise, vus d'avion" width="787" height="1400" loading="lazy"><figcaption>TU·12</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:3;--m:0;--mc:1;--ms:4"><img src="ciel-recif.jpg" alt="Barrière de corail vue d'avion, la ligne blanche des vagues entre deux bleus" width="787" height="1400" loading="lazy"><figcaption>TU·13</figcaption></figure>
+    </div>
+  </div>
+  <div class="pg-cat" id="ph-vert" style="--sw:#4f7a3a">
+    <div class="pg-hd rv"><h3>Vert</h3><span>10 photos</span></div>
+    <div class="pg-grid">
+      <figure class="rv" style="--c:1;--s:4;--m:2;--mc:1;--ms:5"><img src="instant-cormoran-seine.jpg" alt="Cormoran posé sur une branche au bord de la Seine, encadré par les arbres" width="1800" height="1200" loading="lazy"><figcaption>VE·01</figcaption></figure>
+      <figure class="rv" style="--c:6;--s:4;--m:6;--mc:2;--ms:5"><img src="rue-velo.jpg" alt="Vélo peint de taches de couleurs pendant un défilé" width="1600" height="1066" loading="lazy"><figcaption>VE·02</figcaption></figure>
+      <figure class="rv" style="--c:9;--s:4;--m:0;--mc:1;--ms:5"><img src="rue-fleur-mosaique.jpg" alt="Mosaïque en pixels d'une fleur souriante sur un mur parisien" width="1600" height="1066" loading="lazy"><figcaption>VE·03</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:3;--m:0;--mc:3;--ms:4"><img src="ba-bus-40.jpg" alt="Ancien autobus vert et chrome de la ligne 40 à Buenos Aires" width="1050" height="1400" loading="lazy"><figcaption>VE·04</figcaption></figure>
+      <figure class="rv" style="--c:7;--s:3;--m:4;--mc:1;--ms:4"><img src="boca-mural.jpg" alt="Fresque murale « La Boca » avec un visage et un bob bleu" width="1050" height="1400" loading="lazy"><figcaption>VE·05</figcaption></figure>
+      <figure class="rv" style="--c:9;--s:4;--m:0;--mc:2;--ms:5"><img src="ville-cameleon.jpg" alt="Fresque de caméléon multicolore couverte de signatures" width="1400" height="1050" loading="lazy"><figcaption>VE·06</figcaption></figure>
+      <figure class="rv" style="--c:2;--s:4;--m:0;--mc:1;--ms:5"><img src="azur-etang.jpg" alt="Étang bordé de pins, des aigrettes sur un îlot" width="1400" height="933" loading="lazy"><figcaption>VE·07</figcaption></figure>
+      <figure class="rv" style="--c:6;--s:6;--m:3;--mc:2;--ms:5"><img src="azur-villa.jpg" alt="Maison en pierre avec une tourelle, entre les cyprès" width="1400" height="933" loading="lazy"><figcaption>VE·08</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:3;--m:0;--mc:1;--ms:4"><img src="bresil-ilha-grande.jpg" alt="Panneaux colorés « mais amor, mais sol » et barque rouge dans la forêt d'Ilha Grande" width="1050" height="1400" loading="lazy"><figcaption>VE·09</figcaption></figure>
+      <figure class="rv" style="--c:6;--s:3;--m:5;--mc:3;--ms:4"><img src="bresil-collines.jpg" alt="Collines verdoyantes de Rio, maisons accrochées à la pente" width="1050" height="1400" loading="lazy"><figcaption>VE·10</figcaption></figure>
+    </div>
+  </div>
+  <div class="pg-cat" id="ph-beige" style="--sw:#c9ad86">
+    <div class="pg-hd rv"><h3>Beige</h3><span>16 photos</span></div>
+    <div class="pg-grid">
+      <figure class="rv" style="--c:2;--s:3;--m:0;--mc:1;--ms:4"><img src="ba-palacio-barolo.jpg" alt="Tour sculptée du Palacio Barolo sous un ciel gris" width="1050" height="1400" loading="lazy"><figcaption>BE·01</figcaption></figure>
+      <figure class="rv" style="--c:6;--s:3;--m:3;--mc:3;--ms:4"><img src="ba-congreso.jpg" alt="Coupole verte du Congrès national argentin" width="1050" height="1400" loading="lazy"><figcaption>BE·02</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:3;--m:0;--mc:1;--ms:4"><img src="ba-basilica.jpg" alt="Façade dorée de la basilique Nuestra Señora de la Merced" width="1050" height="1400" loading="lazy"><figcaption>BE·03</figcaption></figure>
+      <figure class="rv" style="--c:6;--s:3;--m:5;--mc:3;--ms:4"><img src="route-lagune.jpg" alt="Une amie, mains sur la tête et bouche bée, devant une lagune de l'Atacama" width="1050" height="1400" loading="lazy"><figcaption>BE·04</figcaption></figure>
+      <figure class="rv" style="--c:9;--s:4;--m:1;--mc:1;--ms:5"><img src="route-desert-salut.jpg" alt="Une amie qui salue de la main, seule au milieu du désert d'Atacama" width="1400" height="1050" loading="lazy"><figcaption>BE·05</figcaption></figure>
+      <figure class="rv" style="--c:2;--s:5;--m:3;--mc:2;--ms:5"><img src="alti-eglise.jpg" alt="Clocher blanchi à la chaux d'une église de l'Altiplano sous un ciel gris" width="1400" height="1050" loading="lazy"><figcaption>BE·06</figcaption></figure>
+      <figure class="rv" style="--c:8;--s:3;--m:0;--mc:1;--ms:4"><img src="alti-volcan-roches.jpg" alt="Volcan enneigé au-dessus de roches rouges arrondies" width="1050" height="1400" loading="lazy"><figcaption>BE·07</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:4;--m:4;--mc:2;--ms:5"><img src="alti-lagune-volcans.jpg" alt="Lagune bleue au pied de deux volcans enneigés, herbes dorées au premier plan" width="1400" height="1050" loading="lazy"><figcaption>BE·08</figcaption></figure>
+      <figure class="rv" style="--c:5;--s:3;--m:0;--mc:1;--ms:4"><img src="alti-desert-croix.jpg" alt="Désert de l'Atacama sous un ciel chargé, petite croix blanche au loin" width="1050" height="1400" loading="lazy"><figcaption>BE·09</figcaption></figure>
+      <figure class="rv" style="--c:9;--s:4;--m:6;--mc:2;--ms:5"><img src="lignes-pavillon.jpg" alt="Pavillon blanc à colonnes reflété dans un bassin d'eau calme" width="1400" height="1050" loading="lazy"><figcaption>BE·10</figcaption></figure>
+      <figure class="rv" style="--c:4;--s:6;--m:0;--mc:1;--ms:5"><img src="lignes-escalier.jpg" alt="Escalier blanc avec une œuvre en fil noir qui se ramifie comme un arbre" width="1400" height="1050" loading="lazy"><figcaption>BE·11</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:4;--m:2;--mc:2;--ms:5"><img src="monaco-musee.jpg" alt="Façade de la cathédrale de Monaco et un palmier dans le vent" width="1400" height="933" loading="lazy"><figcaption>BE·12</figcaption></figure>
+      <figure class="rv" style="--c:6;--s:4;--m:6;--mc:1;--ms:5"><img src="monaco-cathedrale.jpg" alt="Angle sculpté d'un bâtiment monégasque en contre-plongée" width="1400" height="933" loading="lazy"><figcaption>BE·13</figcaption></figure>
+      <figure class="rv" style="--c:10;--s:3;--m:0;--mc:3;--ms:4"><img src="monaco-horloge.jpg" alt="Tour crénelée avec une horloge sous un ciel d'orage" width="933" height="1400" loading="lazy"><figcaption>BE·14</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:5;--m:0;--mc:1;--ms:5"><img src="monaco-facade.jpg" alt="Façade Belle Époque blanche aux stores rayés et balcons en fer forgé" width="1400" height="933" loading="lazy"><figcaption>BE·15</figcaption></figure>
+      <figure class="rv" style="--c:7;--s:3;--m:4;--mc:3;--ms:4"><img src="eau-raie-sable.jpg" alt="Raie posée sur le sable dans une eau peu profonde et laiteuse" width="1050" height="1400" loading="lazy"><figcaption>BE·16</figcaption></figure>
+    </div>
+  </div>
+  <div class="pg-cat" id="ph-rose" style="--sw:#f4a6c8">
+    <div class="pg-hd rv"><h3>Rose</h3><span>07 photos</span></div>
+    <div class="pg-grid">
+      <figure class="rv" style="--c:2;--s:3;--m:3;--mc:1;--ms:4"><img src="boca-pieds.jpg" alt="Fresque murale de grands pieds posés sur un ballon de football" width="1050" height="1400" loading="lazy"><figcaption>RO·01</figcaption></figure>
+      <figure class="rv" style="--c:8;--s:4;--m:0;--mc:2;--ms:5"><img src="ville-heure-bleue.jpg" alt="Ciel rose et bleu au crépuscule au-dessus d'un fleuve et d'immeubles" width="1400" height="1050" loading="lazy"><figcaption>RO·02</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:3;--m:4;--mc:1;--ms:4"><img src="lignes-miroir.jpg" alt="Silhouette photographiant son reflet dans un miroir brisé aux teintes violettes" width="1050" height="1400" loading="lazy"><figcaption>RO·03</figcaption></figure>
+      <figure class="rv" style="--c:5;--s:4;--m:0;--mc:2;--ms:5"><img src="pacifique-plage.jpg" alt="Ciel rose et orange en feu au-dessus d'une plage de sable sombre" width="1400" height="1050" loading="lazy"><figcaption>RO·04</figcaption></figure>
+      <figure class="rv" style="--c:10;--s:3;--m:6;--mc:1;--ms:4"><img src="volcan-rose.jpg" alt="Panache rose au sommet du volcan, aube pastel au-dessus de la plaine" width="1050" height="1400" loading="lazy"><figcaption>RO·05</figcaption></figure>
+      <figure class="rv" style="--c:4;--s:3;--m:0;--mc:3;--ms:4"><img src="volcan-crepuscule.jpg" alt="Colonne de cendres grise au-dessus du cratère, horizon orangé" width="1050" height="1400" loading="lazy"><figcaption>RO·06</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:3;--m:2;--mc:1;--ms:4"><img src="volcan-croix.jpg" alt="Croix en bois en contre-jour devant un volcan coiffé de nuages roses" width="1050" height="1400" loading="lazy"><figcaption>RO·07</figcaption></figure>
+    </div>
+  </div>
+  <div class="pg-cat" id="ph-rouge" style="--sw:#c8331f">
+    <div class="pg-hd rv"><h3>Rouge</h3><span>11 photos</span></div>
+    <div class="pg-grid">
+      <figure class="rv" style="--c:4;--s:6;--m:0;--mc:1;--ms:5"><img src="rue-notre-dame.jpg" alt="Notre-Dame de Paris au coucher du soleil, ciel bleu et rose" width="1600" height="1066" loading="lazy"><figcaption>RO·01</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:3;--m:2;--mc:3;--ms:4"><img src="boca-maisons.jpg" alt="Maisons en tôle peintes de couleurs vives à La Boca" width="1050" height="1400" loading="lazy"><figcaption>RO·02</figcaption></figure>
+      <figure class="rv" style="--c:6;--s:3;--m:6;--mc:1;--ms:4"><img src="lignes-quai.jpg" alt="Quai de gare souterrain désert, un train rouge et blanc qui s'enfonce dans la courbe" width="1050" height="1400" loading="lazy"><figcaption>RO·03</figcaption></figure>
+      <figure class="rv" style="--c:9;--s:4;--m:0;--mc:2;--ms:5"><img src="table-saint-jacques.jpg" alt="Carpaccio de Saint-Jacques à la mangue, passion et grenade dans un plat bleu et blanc" width="1400" height="1050" loading="lazy"><figcaption>RO·04</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:3;--m:0;--mc:1;--ms:4"><img src="table-facade.jpg" alt="Devanture peinte d'un restaurant latino, menus dessinés à la main" width="1050" height="1400" loading="lazy"><figcaption>RO·05</figcaption></figure>
+      <figure class="rv" style="--c:7;--s:4;--m:4;--mc:2;--ms:5"><img src="pacifique-cactus.jpg" alt="Coucher de soleil rouge sur l'océan, rochers et cactus en contre-jour" width="1400" height="1050" loading="lazy"><figcaption>RO·06</figcaption></figure>
+      <figure class="rv" style="--c:10;--s:3;--m:0;--mc:1;--ms:4"><img src="volcan-soleil.jpg" alt="Soleil couchant entre trois cônes volcaniques en silhouette" width="1050" height="1400" loading="lazy"><figcaption>RO·07</figcaption></figure>
+      <figure class="rv" style="--c:2;--s:4;--m:0;--mc:2;--ms:5"><img src="volcan-silhouette.jpg" alt="Silhouette noire du volcan au-dessus d'une mer de nuages au crépuscule" width="1400" height="1050" loading="lazy"><figcaption>RO·08</figcaption></figure>
+      <figure class="rv" style="--c:6;--s:3;--m:3;--mc:1;--ms:4"><img src="volcan-nuage.jpg" alt="Nuage d'orage éclairé d'orange par les derniers rayons" width="1050" height="1400" loading="lazy"><figcaption>RO·09</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:3;--m:0;--mc:3;--ms:4"><img src="bresil-selaron.jpg" alt="Détail des mosaïques de l'Escadaria Selarón (œuvre de Jorge Selarón) aux couleurs du drapeau brésilien" width="1050" height="1400" loading="lazy"><figcaption>RO·10</figcaption></figure>
+      <figure class="rv" style="--c:6;--s:3;--m:5;--mc:1;--ms:4"><img src="bresil-colorida.jpg" alt="Mur de céramiques rouges « Colorida » de Jorge Selarón devant une façade jaune" width="1050" height="1400" loading="lazy"><figcaption>RO·11</figcaption></figure>
+    </div>
+  </div>
+  <div class="pg-cat" id="ph-nuit" style="--sw:#1d2340">
+    <div class="pg-hd rv"><h3>Nuit</h3><span>08 photos</span></div>
+    <div class="pg-grid">
+      <figure class="rv" style="--c:1;--s:5;--m:0;--mc:1;--ms:5"><img src="nuit-metro-ligne4.jpg" alt="Couloir courbe du métro ligne 4 éclairé par des lampes rondes" width="1600" height="1066" loading="lazy"><figcaption>NU·01</figcaption></figure>
+      <figure class="rv" style="--c:7;--s:3;--m:4;--mc:3;--ms:4"><img src="nuit-clocher.jpg" alt="Clocher éclairé dans la nuit noire" width="1200" height="1600" loading="lazy"><figcaption>NU·02</figcaption></figure>
+      <figure class="rv" style="--c:10;--s:3;--m:0;--mc:1;--ms:4"><img src="pm-voilier.jpg" alt="Voilier amarré devant les tours éclairées de Puerto Madero, la nuit" width="1050" height="1400" loading="lazy"><figcaption>NU·03</figcaption></figure>
+      <figure class="rv" style="--c:2;--s:3;--m:0;--mc:3;--ms:4"><img src="pm-pont.jpg" alt="Puente de la Mujer illuminé au-dessus de l'eau, la nuit" width="1050" height="1400" loading="lazy"><figcaption>NU·04</figcaption></figure>
+      <figure class="rv" style="--c:6;--s:3;--m:3;--mc:1;--ms:4"><img src="pm-terrasse.jpg" alt="Terrasse flottante couverte de guirlandes lumineuses face au Puente de la Mujer" width="1050" height="1400" loading="lazy"><figcaption>NU·05</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:4;--m:0;--mc:2;--ms:5"><img src="ville-grande-roue.jpg" alt="Grande roue illuminée la nuit derrière un banc en bois" width="1400" height="1050" loading="lazy"><figcaption>NU·06</figcaption></figure>
+      <figure class="rv" style="--c:6;--s:4;--m:5;--mc:1;--ms:5"><img src="pacifique-valparaiso.jpg" alt="Valparaíso à l'heure bleue, église éclairée et maisons colorées des collines" width="1400" height="1050" loading="lazy"><figcaption>NU·07</figcaption></figure>
+      <figure class="rv" style="--c:10;--s:3;--m:1;--mc:3;--ms:4"><img src="volcan-nuit.jpg" alt="Lave rouge qui coule du cratère sous un ciel étoilé, lumières de la vallée" width="1050" height="1400" loading="lazy"><figcaption>NU·08</figcaption></figure>
+    </div>
+  </div>
+  <div class="pg-cat" id="ph-gris" style="--sw:#9a9a96">
+    <div class="pg-hd rv"><h3>Gris</h3><span>15 photos</span></div>
+    <div class="pg-grid">
+      <figure class="rv" style="--c:1;--s:4;--m:0;--mc:1;--ms:5"><img src="nb-facade-metro.jpg" alt="Façade haussmannienne et enseigne de métro parisien, en noir et blanc" width="1101" height="826" loading="lazy"><figcaption>GR·01</figcaption></figure>
+      <figure class="rv" style="--c:6;--s:4;--m:5;--mc:2;--ms:5"><img src="detail-rue-de-seine.jpg" alt="Angle de la rue de Seine avec plaques de rue et mosaïque étoile" width="1800" height="1200" loading="lazy"><figcaption>GR·02</figcaption></figure>
+      <figure class="rv" style="--c:9;--s:4;--m:1;--mc:1;--ms:5"><img src="archi-deux-facades.jpg" alt="Deux immeubles haussmanniens qui se font face sous un ciel gris" width="1600" height="1066" loading="lazy"><figcaption>GR·03</figcaption></figure>
+      <figure class="rv" style="--c:2;--s:5;--m:3;--mc:2;--ms:5"><img src="archi-sainte-chapelle.jpg" alt="Flèche de la Sainte-Chapelle en silhouette sur un ciel gris" width="1600" height="1066" loading="lazy"><figcaption>GR·04</figcaption></figure>
+      <figure class="rv" style="--c:8;--s:4;--m:0;--mc:1;--ms:5"><img src="archi-clocher-oiseau.jpg" alt="Clocher gothique avec un oiseau posé sur une croix de pierre" width="1600" height="1066" loading="lazy"><figcaption>GR·05</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:3;--m:4;--mc:3;--ms:4"><img src="portrait-route.jpg" alt="Une amie qui fait l'avion au milieu d'une route déserte de l'Atacama" width="1050" height="1400" loading="lazy"><figcaption>GR·06</figcaption></figure>
+      <figure class="rv" style="--c:5;--s:4;--m:0;--mc:1;--ms:5"><img src="azur-helico.jpg" alt="Hélicoptère minuscule au-dessus d'une mer grise et calme" width="1400" height="933" loading="lazy"><figcaption>GR·07</figcaption></figure>
+      <figure class="rv" style="--c:9;--s:4;--m:6;--mc:2;--ms:5"><img src="azur-bateau.jpg" alt="Bateau qui trace une courbe d'écume sur une mer gris argent" width="1400" height="933" loading="lazy"><figcaption>GR·08</figcaption></figure>
+      <figure class="rv" style="--c:4;--s:6;--m:0;--mc:1;--ms:5"><img src="orage-arc-en-ciel.jpg" alt="Arc-en-ciel sur un ciel d'orage au-dessus d'une maison blanche" width="1400" height="933" loading="lazy"><figcaption>GR·09</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:4;--m:2;--mc:2;--ms:5"><img src="gris-yacht.jpg" alt="Yacht blanc seul sur une mer grise qui se fond dans le ciel" width="1400" height="933" loading="lazy"><figcaption>GR·10</figcaption></figure>
+      <figure class="rv" style="--c:6;--s:4;--m:6;--mc:1;--ms:5"><img src="monaco-yachts.jpg" alt="Yachts amarrés côte à côte dans le port, vus d'en haut" width="1400" height="933" loading="lazy"><figcaption>GR·11</figcaption></figure>
+      <figure class="rv" style="--c:9;--s:4;--m:0;--mc:2;--ms:5"><img src="monaco-piscine.jpg" alt="Piscine carrée aux parasols blancs posée sur la mer, au pied d'un immeuble" width="1400" height="933" loading="lazy"><figcaption>GR·12</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:3;--m:0;--mc:1;--ms:4"><img src="monaco-mareterra.jpg" alt="Immeuble blanc aux lamelles sur une jetée, sous un ciel d'orage" width="933" height="1400" loading="lazy"><figcaption>GR·13</figcaption></figure>
+      <figure class="rv" style="--c:7;--s:4;--m:4;--mc:2;--ms:5"><img src="pacifique-san-antonio.jpg" alt="Bateaux de pêche jaunes et rouges au mouillage dans le port de San Antonio, ciel gris" width="1400" height="1050" loading="lazy"><figcaption>GR·14</figcaption></figure>
+      <figure class="rv" style="--c:10;--s:3;--m:0;--mc:1;--ms:4"><img src="bresil-baie.jpg" alt="Baie d'Ilha Grande sous les nuages, une barque blanche sur l'eau verte" width="1050" height="1400" loading="lazy"><figcaption>GR·15</figcaption></figure>
+    </div>
+  </div>
+  <div class="pg-cat" id="ph-portraits" style="--sw:#6b1a26">
+    <div class="pg-hd rv"><h3>Portraits</h3><span>15 photos</span></div>
+    <div class="pg-grid">
+      <figure class="rv" style="--c:1;--s:4;--m:4;--mc:1;--ms:5"><img src="nb-portrait-duo.jpg" alt="Portrait de deux amies qui rient, en noir et blanc" width="1239" height="826" loading="lazy"><figcaption>PO·01</figcaption></figure>
+      <figure class="rv" style="--c:5;--s:4;--m:0;--mc:2;--ms:5"><img src="amis-bisous.jpg" alt="Un ami qui sourit, embrassé sur les deux joues par deux autres amis" width="1600" height="1066" loading="lazy"><figcaption>PO·02</figcaption></figure>
+      <figure class="rv" style="--c:9;--s:4;--m:6;--mc:1;--ms:5"><img src="amis-pointe.jpg" alt="Un ami qui pointe l'objectif du doigt, de nuit" width="1600" height="1066" loading="lazy"><figcaption>PO·03</figcaption></figure>
+      <figure class="rv" style="--c:4;--s:6;--m:0;--mc:2;--ms:5"><img src="amis-bagues.jpg" alt="Un ami montre ses mains couvertes de bagues dorées" width="1600" height="1066" loading="lazy"><figcaption>PO·04</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:4;--m:2;--mc:1;--ms:5"><img src="voyage-iguazu-visiere.jpg" alt="Une amie, l'air émerveillé, main en visière devant les chutes d'Iguazú" width="1400" height="1050" loading="lazy"><figcaption>PO·05</figcaption></figure>
+      <figure class="rv" style="--c:6;--s:3;--m:6;--mc:3;--ms:4"><img src="portrait-bottes.jpg" alt="Une amie assise sur un quai la nuit, bottes de cow-boy rouges et gilet à carreaux" width="1050" height="1400" loading="lazy"><figcaption>PO·06</figcaption></figure>
+      <figure class="rv" style="--c:10;--s:3;--m:0;--mc:1;--ms:4"><img src="portrait-capuche.jpg" alt="Un ami encapuchonné face au vent, devant une lagune et les montagnes" width="1050" height="1400" loading="lazy"><figcaption>PO·07</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:5;--m:0;--mc:2;--ms:5"><img src="portrait-yeux.jpg" alt="Gros plan sur les yeux bleus d'un ami, visage couvert par une cagoule noire et un bonnet vert" width="1400" height="1050" loading="lazy"><figcaption>PO·08</figcaption></figure>
+      <figure class="rv" style="--c:7;--s:4;--m:4;--mc:1;--ms:5"><img src="portrait-lac.jpg" alt="Une amie souriante en capuche devant un lac gelé et des collines enneigées" width="1400" height="1050" loading="lazy"><figcaption>PO·09</figcaption></figure>
+      <figure class="rv" style="--c:9;--s:4;--m:0;--mc:2;--ms:5"><img src="portrait-eglise.jpg" alt="Deux amies serrées l'une contre l'autre devant une église blanche" width="1400" height="1050" loading="lazy"><figcaption>PO·10</figcaption></figure>
+      <figure class="rv" style="--c:2;--s:3;--m:0;--mc:1;--ms:4"><img src="portrait-maillot-rouge.jpg" alt="Un ami en maillot de football rouge sur fond de ciel au coucher du soleil" width="1050" height="1400" loading="lazy"><figcaption>PO·11</figcaption></figure>
+      <figure class="rv" style="--c:6;--s:3;--m:3;--mc:3;--ms:4"><img src="portrait-maillot-jaune.jpg" alt="Un ami en maillot jaune, la main sur la hanche, en contre-plongée sur un ciel pommelé" width="1050" height="1400" loading="lazy"><figcaption>PO·12</figcaption></figure>
+      <figure class="rv" style="--c:1;--s:4;--m:0;--mc:1;--ms:5"><img src="portrait-monaco.jpg" alt="Une amie souriante devant le port de Monaco" width="1400" height="933" loading="lazy"><figcaption>PO·13</figcaption></figure>
+      <figure class="rv" style="--c:6;--s:4;--m:5;--mc:2;--ms:5"><img src="portrait-sourires.jpg" alt="Deux amies qui rient joue contre joue un soir de fête" width="1400" height="933" loading="lazy"><figcaption>PO·14</figcaption></figure>
+      <figure class="rv" style="--c:10;--s:3;--m:1;--mc:1;--ms:4"><img src="volcan-chien.jpg" alt="Chien aux grandes oreilles sur le sentier, entre les pins" width="1050" height="1400" loading="lazy"><figcaption>PO·15</figcaption></figure>
     </div>
   </div>
 </section>
@@ -502,16 +556,11 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
   const items=[['À propos de moi','#apropos'],['Photos','#photo'],['Projets','#projets'],['Contact','#contact']];
   $('#cks').innerHTML=items.map(([t,h])=>`<a class="ck" href="${h}" aria-label="${t}"><span class="w"><span>Click</span><span class="alt">${t}</span></span></a>`).join('');
 
-  const sec=$('#photo'),track=$('#track'),cs=[...track.querySelectorAll('.st-c')];let L=0,W=0,S=0,max=0;
-  const lay=()=>{const vw=innerWidth,th=track.offsetHeight;W=Math.min(th*.75,vw*(vw<700?.72:.3));L=vw<700?14:Math.max(24,vw*.06);S=vw<700?6:10;
-    track.style.setProperty('--cw',W+'px');max=Math.max(0,L+cs.length*W-(vw-L));sec.style.height=(innerHeight+max/1.4)+'px';upd()};
-  const upd=()=>{const r=sec.getBoundingClientRect(),q=Math.min(1,Math.max(0,-r.top/Math.max(1,sec.offsetHeight-innerHeight)));const off=q*max;
-    cs.forEach((c,i)=>{const nat=L+i*W-off,st=L*.4+i*S,x=Math.max(nat,st);c.style.transform=`translateX(${x}px)`;c.classList.toggle('stk',nat<st-1)})};
-  addEventListener('scroll',upd,{passive:true});addEventListener('resize',lay);lay();
-  const lb=$('#lb');
-  track.addEventListener('click',e=>{const im=e.target.closest('img');if(!im)return;$('#lbi').src=im.src;$('#lbi').alt=im.alt;$('#lbt').textContent=im.alt;lb.classList.add('on')});
+  const lb=$('#lb'),pim=[...document.querySelectorAll('.pg-grid img')];let cur=-1;
+  const show=i=>{cur=(i+pim.length)%pim.length;const im=pim[cur];$('#lbi').src=im.src;$('#lbi').alt=im.alt;$('#lbt').textContent=im.alt;lb.classList.add('on')};
+  pim.forEach((im,i)=>im.addEventListener('click',()=>show(i)));
   lb.addEventListener('click',()=>lb.classList.remove('on'));
-  addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+  addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
 
   const big=$('#big'),pola=$('#tete')||document.createElement('i');let bw=0,bh=0;
   const padPx=()=>Math.min(36,Math.max(16,innerWidth*.03));
