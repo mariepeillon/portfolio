@@ -656,9 +656,9 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
 
 
   (()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const H=[];
-    document.querySelectorAll('.pg-cat .pg-grid').forEach(g=>{const hs=document.createElement('div');hs.className='hs';const pin=document.createElement('div');pin.className='hs-pin';g.parentNode.insertBefore(hs,g);pin.appendChild(g);hs.appendChild(pin);const bar=document.createElement('div');bar.className='hs-bar';bar.innerHTML='<i></i>';pin.appendChild(bar);H.push({hs,g,bar:bar.firstChild,d:0})});
+    document.querySelectorAll('.pg-cat .pg-grid').forEach(g=>{const hs=document.createElement('div');hs.className='hs';const pin=document.createElement('div');pin.className='hs-pin';g.parentNode.insertBefore(hs,g);pin.appendChild(g);hs.appendChild(pin);const bar=document.createElement('div');bar.className='hs-bar';bar.innerHTML='<i></i>';pin.appendChild(bar);H.push({hs,pin,g,bar:bar.firstChild,d:0})});
     if(rm)return;
-    const size=()=>H.forEach(h=>{const t=h.g.style.transform;h.g.style.transform='none';const l=h.g.lastElementChild,gr=h.g.getBoundingClientRect(),lr=l.getBoundingClientRect(),pad=parseFloat(getComputedStyle(h.g).paddingLeft)||40;h.g.style.transform=t;h.d=Math.max(0,lr.right-gr.left+pad-innerWidth);h.hs.style.height=(h.d+innerHeight)+'px'});
+    const size=()=>H.forEach(h=>{const t=h.g.style.transform;h.g.style.transform='none';const l=h.g.lastElementChild,gr=h.g.getBoundingClientRect(),lr=l.getBoundingClientRect(),pad=parseFloat(getComputedStyle(h.g).paddingLeft)||40;h.g.style.transform=t;h.d=Math.max(0,lr.right-gr.left+pad-h.pin.clientWidth);h.hs.style.height=(h.d+innerHeight)+'px'});
     const tick=()=>H.forEach(h=>{const r=h.hs.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/Math.max(1,h.d)));h.g.style.transform=`translateX(${-p*h.d}px)`;h.bar.style.width=(p*100)+'%'});
     addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});addEventListener('resize',()=>{size();tick()});
     addEventListener('load',()=>{size();tick()});document.querySelectorAll('.pg-cat img').forEach(i=>i.addEventListener('load',()=>{size();tick()},{once:true}));size();tick();})();
