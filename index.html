@@ -72,7 +72,7 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
 <section class="front" id="top">
   <img class="fondph" src="fond-couverture.jpg" alt="" aria-hidden="true">
   
-  <div class="cvt" role="img" aria-label="Creative portfolio"><span style="transform:translateY(0.000em) rotate(-15.0deg)">P</span><span style="transform:translateY(0.079em) rotate(-11.8deg)">O</span><span style="transform:translateY(0.133em) rotate(-8.8deg)">R</span><span style="transform:translateY(0.180em) rotate(-6.2deg)">T</span><span style="transform:translateY(0.223em) rotate(-3.9deg)">F</span><span style="transform:translateY(0.240em) rotate(-1.9deg)">O</span><span style="transform:translateY(0.240em) rotate(-0.3deg)">L</span><span style="transform:translateY(0.240em) rotate(0.9deg)">I</span><span style="transform:translateY(0.240em) rotate(1.5deg)">O</span><em>creative</em></div>
+  <div class="cvt" role="img" aria-label="Creative portfolio"><em>creative</em><span style="transform:translateY(0em) rotate(-9deg);color:#f4a6c8">P</span><span style="transform:translateY(0.08em) rotate(6deg);color:#3a0710">O</span><span style="transform:translateY(-0.04em) rotate(-4deg);color:#f4a6c8">R</span><span style="transform:translateY(0.1em) rotate(8deg);color:#3a0710">T</span><span style="transform:translateY(0.02em) rotate(-6deg);color:#f4a6c8">F</span><span style="transform:translateY(0.12em) rotate(5deg);color:#3a0710">O</span><span style="transform:translateY(0.04em) rotate(-3deg);color:#f4a6c8">L</span><span style="transform:translateY(0.14em) rotate(7deg);color:#3a0710">I</span><span style="transform:translateY(0.06em) rotate(-5deg);color:#f4a6c8">O</span></div>
   <h1 class="deb" id="nm" aria-label="Marie Peillon">Marie Peillon</h1>
 </section>
 
@@ -137,7 +137,7 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
 </style>
 <section class="ab" id="apropos"><div class="band" aria-hidden="true"><span>2026</span><span>Portfolio</span><span>Marie Peillon</span></div><div class="wrap g">
   <div class="rv"><h2>À propos<br>de moi</h2><p class="t">En 3e année de double licence Économie-Gestion &amp; Langues étrangères appliquées, je suis animée par la photographie, les sports outdoor, la multiculturalité et les voyages.</p><p class="t">Ce que j'aime comprendre : l'identité et l'image des marques. Ce que j'aime faire : raconter des histoires en images, à travers ma façon d'observer ce qui m'entoure, et apprendre de nouvelles langues.</p></div>
-  <figure class="tp rv"><img src="moi-rond.jpg" alt="Marie Peillon, cheveux bouclés et collier en spirales, le regard ailleurs"></figure>
+  <figure class="tp rv"><span class="tpi"><img src="moi-rond.jpg" alt="Marie Peillon, cheveux bouclés et collier en spirales, le regard ailleurs"></span></figure>
 </div></section>
 
 
@@ -598,18 +598,19 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
 </style>
 <style id="cover2">
 #big{display:none!important}
-.front h1#nm{transform:none!important;top:auto!important;left:clamp(20px,3vw,48px)!important;bottom:clamp(20px,3vw,44px)!important;font-size:clamp(30px,4vw,62px)!important;color:#fbf3d5!important;text-shadow:none!important;z-index:6}
-.cvt{position:absolute;left:50%;top:3vh;transform:translateX(-50%);z-index:5;white-space:nowrap;font:400 15vw/1 Anton,Impact,sans-serif;color:#f4a6c8;text-transform:uppercase;letter-spacing:.005em;pointer-events:none}
+.front h1#nm{transform:none!important;top:auto!important;left:clamp(20px,3vw,48px)!important;bottom:clamp(20px,3vw,44px)!important;font-size:clamp(30px,4vw,62px)!important;color:#f4a6c8!important;text-shadow:none!important;z-index:6}
+.cvt{position:absolute;left:50%;top:12vh;transform:translateX(-50%);z-index:5;white-space:nowrap;font:400 14vw/1 Anton,Impact,sans-serif;color:#f4a6c8;text-transform:uppercase;letter-spacing:.005em;pointer-events:none}
 .cvt span{display:inline-block;transform-origin:50% 70%}
-.cvt em{position:absolute;left:-.05em;top:-.1em;font:400 .32em/1 var(--hand);font-style:normal;text-transform:none;color:#fbf3d5;transform:rotate(-12deg)}
-@media(max-width:700px){.cvt{font-size:21vw;top:12vh}}
-/* à propos : photo scotchée */
-.ab .tp{position:relative;justify-self:center;width:min(360px,72vw);margin:10px 0 0;box-shadow:0 18px 34px -16px rgba(0,0,0,.7)}
+.cvt em{position:absolute;left:.95em;top:-.5em;font:400 .2em/1 Anton,Impact,sans-serif;font-style:normal;letter-spacing:.35em;color:#f4a6c8}
+@media(max-width:700px){.cvt{font-size:19vw;top:14vh}}
+/* à propos : papier froissé */
+.ab .tp{position:relative;justify-self:center;width:min(380px,74vw);aspect-ratio:310/403;margin:10px 0 0;background:#eee url(papier-froisse.jpg) center/cover;box-shadow:0 22px 40px -18px rgba(0,0,0,.8);transform:rotate(-2.5deg);display:grid;place-items:center}
+.ab .tp .tpi{position:relative;width:66%;transform:rotate(3.5deg);box-shadow:0 10px 18px -8px rgba(0,0,0,.55)}
 .ab .tp img{display:block;width:100%;height:auto}
-.ab .tp::before,.ab .tp::after{content:"";position:absolute;top:-14px;width:92px;height:30px;background:rgba(244,232,205,.62);box-shadow:0 1px 3px rgba(0,0,0,.18);backdrop-filter:blur(1px)}
-.ab .tp::before{left:-22px;transform:rotate(-32deg)}
-.ab .tp::after{right:-22px;transform:rotate(32deg)}
-@media(max-width:860px){.ab .tp{width:min(280px,76vw);margin-top:26px}}
+.ab .tp .tpi::before,.ab .tp .tpi::after{content:"";position:absolute;width:74px;height:22px;background:rgba(244,166,200,.6);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.ab .tp .tpi::before{left:-26px;top:-6px;transform:rotate(-38deg)}
+.ab .tp .tpi::after{right:-26px;bottom:-6px;transform:rotate(-38deg)}
+@media(max-width:860px){.ab .tp{width:min(300px,78vw);margin-top:26px}}
 </style>
 <script>
 {
