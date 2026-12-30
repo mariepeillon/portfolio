@@ -255,7 +255,7 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
     </div>
   </div>
   <div class="pg-cat" id="ph-pierre">
-    <figure class="pg-op"><img src="archi-deux-facades.jpg" alt="Deux immeubles haussmanniens qui se font face sous un ciel gris" loading="lazy"><figcaption><h3>Bâtisses</h3></figcaption></figure>
+    <figure class="pg-op"><img src="archi-deux-facades.jpg" alt="Deux immeubles haussmanniens qui se font face sous un ciel gris" loading="lazy"><figcaption><h3>Architecture</h3></figcaption></figure>
     <div class="pg-grid">
       <figure class="rv" style="--c:4;--s:6;--m:0"><img src="monaco-facade.jpg" alt="Façade Belle Époque blanche aux stores rayés et balcons en fer forgé" width="1400" height="933" loading="lazy"></figure>
       <figure class="rv" style="--c:1;--s:4;--m:2"><img src="archi-sainte-chapelle.jpg" alt="Flèche de la Sainte-Chapelle en silhouette sur un ciel gris" width="1600" height="1066" loading="lazy"></figure>
@@ -284,16 +284,16 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
     <div class="pg-grid">
       <figure class="rv" style="--c:1;--s:4;--m:0"><img src="nuit-metro-ligne4.jpg" alt="Couloir courbe du métro ligne 4 éclairé par des lampes rondes" width="1600" height="1066" loading="lazy"></figure>
       <figure class="rv" style="--c:6;--s:3;--m:5"><img src="nuit-clocher.jpg" alt="Clocher éclairé dans la nuit noire" width="1200" height="1600" loading="lazy"></figure>
-      <figure class="rv" style="--c:8;--s:3;--m:0"><img src="lignes-quai.jpg" alt="Quai de gare souterrain désert, un train rouge et blanc qui s'enfonce dans la courbe" width="1050" height="1400" loading="lazy"></figure>
-      <figure class="rv" style="--c:1;--s:3;--m:4"><img src="volcan-nuit.jpg" alt="Lave rouge qui coule du cratère sous un ciel étoilé, lumières de la vallée" width="1050" height="1400" loading="lazy"></figure>
+      <figure class="rv" style="--c:8;--s:3;--m:0"><img class="xs" src="lignes-quai.jpg" alt="Quai de gare souterrain désert, un train rouge et blanc qui s'enfonce dans la courbe" width="1050" height="1400" loading="lazy"></figure>
+      <figure class="rv" style="--c:1;--s:3;--m:4"><img class="xl" src="volcan-nuit.jpg" alt="Lave rouge qui coule du cratère sous un ciel étoilé, lumières de la vallée" width="1050" height="1400" loading="lazy"></figure>
     </div>
   </div>
   <div class="pg-cat" id="ph-portraits">
     <figure class="pg-op"><img src="amis-bagues.jpg" alt="Un ami montre ses mains couvertes de bagues dorées" loading="lazy"><figcaption><h3>Portraits</h3></figcaption></figure>
     <div class="pg-grid">
-      <figure class="rv" style="--c:1;--s:4;--m:2"><img src="portrait-sourires.jpg" alt="Deux amies qui rient joue contre joue un soir de fête" width="1400" height="933" loading="lazy"></figure>
-      <figure class="rv" style="--c:6;--s:4;--m:6"><img src="amis-bisous.jpg" alt="Un ami qui sourit, embrassé sur les deux joues par deux autres amis" width="1600" height="1066" loading="lazy"></figure>
       <figure class="rv" style="--c:1;--s:5;--m:0"><img src="portrait-yeux.jpg" alt="Gros plan sur les yeux bleus d'un ami, visage couvert par une cagoule noire et un bonnet vert" width="1400" height="1050" loading="lazy"></figure>
+      <figure class="rv" style="--c:6;--s:4;--m:6"><img src="amis-bisous.jpg" alt="Un ami qui sourit, embrassé sur les deux joues par deux autres amis" width="1600" height="1066" loading="lazy"></figure>
+      <figure class="rv" style="--c:1;--s:4;--m:2"><img src="portrait-sourires.jpg" alt="Deux amies qui rient joue contre joue un soir de fête" width="1400" height="933" loading="lazy"></figure>
       <figure class="rv" style="--c:7;--s:4;--m:4"><img src="voyage-iguazu-visiere.jpg" alt="Une amie, l'air émerveillé, main en visière devant les chutes d'Iguazú" width="1400" height="1050" loading="lazy"></figure>
       <figure class="rv" style="--c:2;--s:5;--m:3"><img src="portrait-monaco.jpg" alt="Une amie souriante devant le port de Monaco" width="1400" height="933" loading="lazy"></figure>
     </div>
@@ -607,6 +607,7 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
 <style id="nobar">.hs-bar{display:none!important}</style>
 <style id="op-full">.pg-op{height:auto!important}.pg-op img{height:auto!important;width:100%!important;object-fit:fill!important;transform:none!important}.pg-op:hover img{transform:none!important}@media(max-width:700px){.pg-op{height:auto!important}}</style>
 <style id="hs-mob">@media(max-width:700px){.pg-cat .hs .pg-grid img{height:auto!important;width:auto!important;max-height:40vh;max-width:82vw}.pg-cat .hs .pg-grid figure:nth-child(5n+2) img,.pg-cat .hs .pg-grid figure:nth-child(5n+4) img{max-height:30vh}}</style>
+<style id="sizes">.pg-cat .hs .pg-grid img.xl{height:74vh!important}.pg-cat .hs .pg-grid img.xs{height:28vh!important}@media(max-width:700px){.pg-cat .hs .pg-grid img.xl{height:auto!important;max-height:58vh}.pg-cat .hs .pg-grid img.xs{height:auto!important;max-height:22vh}}</style>
 <script>
 {
   const $=s=>document.querySelector(s),root=document.documentElement;
