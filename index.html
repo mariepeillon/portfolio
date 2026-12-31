@@ -838,7 +838,6 @@ body .pom{overflow-x:clip}
 (()=>{
 const PIN='<g><rect x="-6" y="0" width="12" height="H" rx="2.5" fill="#f0bfb4"/><rect x="-6" y="0" width="5.5" height="H" rx="2.5" fill="#e2a89c"/><rect x="-7" y="Y" width="14" height="5" rx="1.5" fill="#b9b3ad"/><circle cx="0" cy="Y2" r="2.2" fill="#8e8882"/></g>';
 const pin=(x,y,h)=>`<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})">`+PIN.replace(/H/g,h).replace(/Y2/,(h*.42+2.5).toFixed(1)).replace(/Y/,(h*.42).toFixed(1))+'</g>';
-const BOIS=/pince=bois/.test(location.search+location.hash);
 function drawOne(g){
     let o=g.querySelector(':scope>.gl');if(!o){o=document.createElement('div');o.className='gl';o.setAttribute('aria-hidden','true');g.insertBefore(o,g.firstChild)}
     const pinEl=g.closest('.hs-pin');if(!pinEl)return;
@@ -846,32 +845,18 @@ function drawOne(g){
     const F=[...g.querySelectorAll(':scope>figure')].map(f=>{const r=(f.querySelector('img')||f).getBoundingClientRect();return{x:r.left-gr.left+r.width/2,t:r.top-gr.top,w:r.width}}).filter(f=>f.w>4);
     if(!F.length)return;
     const minT=Math.min(...F.map(f=>f.t)),topLim=pr.top-gr.top+16;
-    const ry=Math.max(topLim,minT-(BOIS?30:41));
+    const ry=Math.max(topLim,minT-41);
     const key=Math.round(ry)+'|'+F.map(f=>Math.round(f.x)+','+Math.round(f.t)).join(';');
     if(o.dataset.k===key)return;o.dataset.k=key;
     const x0=-innerWidth,x1=g.scrollWidth+innerWidth,L=n=>n.toFixed(1);
-    const HO=BOIS?30:41;const P=F.map(f=>({x:f.x,y:Math.min(ry,f.t-HO)+(f.t-HO>ry+2?4:0)}));
+    const HO=41;const P=F.map(f=>({x:f.x,y:Math.min(ry,f.t-HO)+(f.t-HO>ry+2?4:0)}));
     const ay=ry-Math.max(18,innerHeight*.025);
     let d=`M${x0} ${L(ay)}`,px=x0,py=ay;
     P.forEach(q=>{const dx=q.x-px;d+=` Q${L((px+q.x)/2)} ${L(Math.min(py,q.y)-Math.min(8,dx*.01))} ${L(q.x)} ${L(q.y)}`;px=q.x;py=q.y});
     d+=` Q${L((px+x1)/2)} ${L(ay-6)} ${x1} ${L(ay)}`;
     let el='';
     const U='u'+Math.random().toString(36).slice(2,7);
-    if(BOIS){
-      F.forEach((f,i)=>{const x=f.x,t=f.t,hy=P[i].y,ho=t-30,an=(i%2?1:-1)*(1+(i%3)*.7);
-        if(ho-hy>2)el+=`<path d="M${L(x)} ${L(hy)} L${L(x)} ${L(ho)}" stroke="#a08865" stroke-width="2.2"/>`;
-        el+=`<g transform="rotate(${an} ${L(x)} ${L(ho)})" style="filter:drop-shadow(3px 5px 3px rgba(0,0,0,.4))">`
-          +`<rect x="${L(x-8.5)}" y="${L(t-50)}" width="17" height="66" rx="2.6" fill="#f0bfb2"/>`
-          +`<rect x="${L(x+2)}" y="${L(t-50)}" width="6.5" height="66" rx="2.4" fill="#dda497"/>`
-          +`<rect x="${L(x-8.5)}" y="${L(t-50)}" width="17" height="66" rx="2.6" fill="none" stroke="#c98f82" stroke-width=".7"/>`
-          +`<path d="M${L(x-8.5)} ${L(t-22)} L${L(x+8.5)} ${L(t-22)}" stroke="#b78579" stroke-width="1"/>`
-          +`<rect x="${L(x+7)}" y="${L(t-31)}" width="3.4" height="12" rx="1.3" fill="#9c958d"/>`
-          +`<path d="M${L(x-8.5)} ${L(t-6)} L${L(x+8.5)} ${L(t-6)}" stroke="#c98f82" stroke-width=".8"/></g>`;
-      });
-      const T=`<path d="${d}" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="10" transform="translate(0 5)"/><path d="${d}" fill="none" stroke="#86704f" stroke-width="10" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#b09670" stroke-width="5" stroke-dasharray="9 5" transform="translate(0 -1.5)"/><path d="${d}" fill="none" stroke="#a48a65" stroke-width="4" stroke-dasharray="9 5" stroke-dashoffset="7" transform="translate(0 2)"/><path d="${d}" fill="none" stroke="rgba(255,238,205,.4)" stroke-width="1" stroke-dasharray="6 8" transform="translate(0 -3.5)"/>`;
-      o.innerHTML=`<svg width="1" height="1">${T}${el}</svg>`;return;
-    }
-    F.forEach((f,i)=>{const x=f.x,t=f.t,hy=P[i].y,ho=t-41,an=(i%2?1:-1)*(1.5+(i%3)*.8);
+        F.forEach((f,i)=>{const x=f.x,t=f.t,hy=P[i].y,ho=t-41,an=(i%2?1:-1)*(1.5+(i%3)*.8);
       if(ho-hy>2)el+=`<line x1="${L(x)}" y1="${L(hy)}" x2="${L(x)}" y2="${L(ho)}" stroke="rgba(230,226,220,.6)" stroke-width="1"/>`;
       el+=`<g transform="rotate(${an} ${L(x)} ${L(ho)})" style="filter:drop-shadow(2px 4px 3px rgba(0,0,0,.45))">`
         +`<rect x="${L(x-6.5)}" y="${L(t-28)}" width="14" height="36" rx="2" fill="#8c8c8c"/>`
