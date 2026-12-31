@@ -833,48 +833,39 @@ body .pom{overflow-x:clip}
 .pg-cat .hs .pg-grid{position:relative}
 .gl{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:4}
 .gl svg{position:absolute;left:0;top:0;overflow:visible}
-.pg-cat .hs .pg-grid figure img{filter:drop-shadow(14px 22px 16px rgba(0,0,0,.45))}
 </style>
 <script id="guirlande">
 (()=>{
 const PIN='<g><rect x="-6" y="0" width="12" height="H" rx="2.5" fill="#f0bfb4"/><rect x="-6" y="0" width="5.5" height="H" rx="2.5" fill="#e2a89c"/><rect x="-7" y="Y" width="14" height="5" rx="1.5" fill="#b9b3ad"/><circle cx="0" cy="Y2" r="2.2" fill="#8e8882"/></g>';
 const pin=(x,y,h)=>`<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})">`+PIN.replace(/H/g,h).replace(/Y2/,(h*.42+2.5).toFixed(1)).replace(/Y/,(h*.42).toFixed(1))+'</g>';
-function tilt(g){
-    let ch='';
-    g.querySelectorAll(':scope>figure').forEach((f,i)=>{const im=f.querySelector('img');if(!im)return;const w=im.offsetWidth,h=im.offsetHeight;if(!w||!h)return;
-      const a=Math.atan(w/h)*(.78+(i%3)*.06),pw=(g.closest('.hs-pin')||g).clientWidth||innerWidth,s=Math.min(1,h*1.15/Math.hypot(w,h),pw*.86/(h*Math.sin(a)+w*Math.cos(a)));
-      const tr=`translate(${(w/2).toFixed(1)}px,0) rotate(${a.toFixed(3)}rad) scale(${s.toFixed(3)})`;
-      if(im.style.transform!==tr){im.style.transformOrigin='0 0';im.style.transform=tr;ch+='1'}
-      f._ov=[Math.max(0,s*h*Math.sin(a)-w/2),Math.max(0,w/2+s*w*Math.cos(a)-w)]});
-    const fs=[...g.querySelectorAll(':scope>figure')].filter(f=>f._ov);
-    if(fs.length){if(g.dataset.pl===undefined){const c=getComputedStyle(g);g.dataset.pl=parseFloat(c.paddingLeft)||0;g.dataset.pr=parseFloat(c.paddingRight)||0}
-      const pl=(+g.dataset.pl+fs[0]._ov[0]+10).toFixed(0)+'px',pr=(+g.dataset.pr+fs[fs.length-1]._ov[1]+10).toFixed(0)+'px';
-      fs.forEach((f,k)=>{const n=fs[k+1],mr=n?(f._ov[1]+n._ov[0]+12).toFixed(0)+'px':'';if(f.style.marginRight!==mr){f.style.marginRight=mr;ch+='1'}});
-      if(ch&&window.__hs&&window.__hs.size)window.__hs.size();
-      if(g.style.paddingLeft!==pl||g.style.paddingRight!==pr){g.style.paddingLeft=pl;g.style.paddingRight=pr;ch+='1';if(window.__hs&&window.__hs.size)window.__hs.size()}}
-    return ch;
-}
 function drawOne(g){
     let o=g.querySelector(':scope>.gl');if(!o){o=document.createElement('div');o.className='gl';o.setAttribute('aria-hidden','true');g.insertBefore(o,g.firstChild)}
     const pinEl=g.closest('.hs-pin');if(!pinEl)return;
-    const ch=tilt(g);
     const gr=g.getBoundingClientRect(),pr=pinEl.getBoundingClientRect();
-    const F=[...g.querySelectorAll(':scope>figure')].map(f=>{const r=f.getBoundingClientRect();return{x:r.left-gr.left+r.width/2,t:r.top-gr.top,w:r.width}}).filter(f=>f.w>4);
+    const F=[...g.querySelectorAll(':scope>figure')].map(f=>{const r=(f.querySelector('img')||f).getBoundingClientRect();return{x:r.left-gr.left+r.width/2,t:r.top-gr.top,w:r.width}}).filter(f=>f.w>4);
     if(!F.length)return;
     const minT=Math.min(...F.map(f=>f.t)),topLim=pr.top-gr.top+16;
-    const ry=Math.max(topLim,minT-36);
+    const ry=Math.max(topLim,minT-22);
     const key=Math.round(ry)+'|'+F.map(f=>Math.round(f.x)+','+Math.round(f.t)).join(';');
-    if(!ch&&o.dataset.k===key)return;o.dataset.k=key;
-    const x0=-innerWidth,x1=g.scrollWidth+innerWidth,L=n=>n.toFixed(1),U='u'+Math.random().toString(36).slice(2,7);
+    if(o.dataset.k===key)return;o.dataset.k=key;
+    const x0=-innerWidth,x1=g.scrollWidth+innerWidth,L=n=>n.toFixed(1);
+    const P=F.map(f=>({x:f.x,y:Math.min(ry,f.t-22)+(f.t-22>ry+2?4:0)}));
+    const ay=ry-Math.max(18,innerHeight*.025);
+    let d=`M${x0} ${L(ay)}`,px=x0,py=ay;
+    P.forEach(q=>{const dx=q.x-px;d+=` Q${L((px+q.x)/2)} ${L(Math.min(py,q.y)-Math.min(8,dx*.01))} ${L(q.x)} ${L(q.y)}`;px=q.x;py=q.y});
+    d+=` Q${L((px+x1)/2)} ${L(ay-6)} ${x1} ${L(ay)}`;
     let el='';
-    F.forEach(f=>{const x=f.x,t=f.t,ky=t-13;
-      el+=`<path d="M${L(x+6)} ${L(ry+4)} A7 7 0 1 0 ${L(x)} ${L(ry+7.5)}" fill="none" stroke="url(#${U}m)" stroke-width="2.4" stroke-linecap="round"/>`;
-      if(ky-8>ry+8)el+=`<line x1="${L(x)}" y1="${L(ry+7.5)}" x2="${L(x)}" y2="${L(ky-8)}" stroke="#8d8780" stroke-width="1.6" stroke-dasharray="2.2 1.4"/>`;
-      el+=`<circle cx="${L(x)}" cy="${L(ky)}" r="8.5" fill="url(#${U}k)" stroke="#3a3632" stroke-width=".8"/><circle cx="${L(x)}" cy="${L(ky)}" r="5.2" fill="none" stroke="#2f2b27" stroke-width=".9" opacity=".7"/><circle cx="${L(x-1.6)}" cy="${L(ky-1.8)}" r="1.8" fill="#f4f0ea" opacity=".75"/>`
-        +`<path d="M${L(x-5)} ${L(ky+6)} L${L(x+5)} ${L(ky+6)} L${L(x+6)} ${L(t+6)} L${L(x-6)} ${L(t+6)} Z" fill="url(#${U}m)" stroke="#3a3632" stroke-width=".6"/>`;
+    F.forEach((f,i)=>{const x=f.x,t=f.t,hy=P[i].y,sp=t-12,an=(i%2?1:-1)*(2+(i%3));
+      if(t-22-hy>2)el+=`<line x1="${L(x)}" y1="${L(hy)}" x2="${L(x)}" y2="${L(t-30)}" stroke="rgba(230,226,220,.55)" stroke-width="1"/>`;
+      el+=`<g transform="rotate(${an} ${L(x)} ${L(t)})" style="filter:drop-shadow(0 0 .6px rgba(255,255,255,.55)) drop-shadow(2px 4px 3px rgba(0,0,0,.5))">`
+        +`<path d="M${L(x-2.5)} ${L(sp)} L${L(x-9)} ${L(t-34)}" stroke="#1d1d1d" stroke-width="6" stroke-linecap="round"/>`
+        +`<path d="M${L(x+2.5)} ${L(sp)} L${L(x+9)} ${L(t-34)}" stroke="#262626" stroke-width="6" stroke-linecap="round"/>`
+        +`<path d="M${L(x-3.8)} ${L(sp-1)} L${L(x-10.2)} ${L(t-33)}" stroke="rgba(255,255,255,.28)" stroke-width="1.1" stroke-linecap="round"/>`
+        +`<rect x="${L(x-5)}" y="${L(sp)}" width="10" height="${L(t+10-sp)}" rx="2.5" fill="#1f1f1f"/>`
+        +`<rect x="${L(x-3.8)}" y="${L(sp+1)}" width="1.4" height="${L(t+8-sp)}" fill="rgba(255,255,255,.25)"/>`
+        +`<path d="M${L(x-5.5)} ${L(sp)} a5.5 3 0 0 0 11 0" fill="none" stroke="#b5afa8" stroke-width="1.6"/></g>`;
     });
-    const DEF=`<defs><linearGradient id="${U}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5550"/><stop offset=".3" stop-color="#1e1c1a"/><stop offset="1" stop-color="#060606"/></linearGradient><linearGradient id="${U}m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e6862"/><stop offset=".5" stop-color="#d8d2ca"/><stop offset="1" stop-color="#5e5852"/></linearGradient><radialGradient id="${U}k" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#e9e3db"/><stop offset=".5" stop-color="#9a938a"/><stop offset="1" stop-color="#45403b"/></radialGradient></defs>`;
-    o.innerHTML=`<svg width="1" height="1">${DEF}<rect x="${x0}" y="${L(ry-6)}" width="${x1-x0}" height="12" rx="6" fill="rgba(0,0,0,.35)" transform="translate(0 5)"/><rect x="${x0}" y="${L(ry-6)}" width="${x1-x0}" height="12" rx="6" fill="url(#${U}r)"/><rect x="${x0}" y="${L(ry-4)}" width="${x1-x0}" height="1.4" fill="#9b958e" opacity=".5"/>${el}</svg>`;
+    o.innerHTML=`<svg width="1" height="1"><path d="${d}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2" transform="translate(0 3)"/><path d="${d}" fill="none" stroke="#d9d4cd" stroke-width="1.1"/>${el}</svg>`;
 }
 const G=()=>[...document.querySelectorAll('.pg-cat .hs .pg-grid')];
 function draw(force){G().forEach(g=>{const p=g.closest('.hs-pin');if(!p)return;const r=p.getBoundingClientRect();if(force||(r.bottom>-50&&r.top<innerHeight+50)){if(force){const o=g.querySelector(':scope>.gl');if(o)o.dataset.k=''}drawOne(g)}})}
