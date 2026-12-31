@@ -93,12 +93,6 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
 .intro .l em{font-style:normal;color:var(--pink)}
 </style>
 <style id="intro-anton">.intro .it{font:400 clamp(20px,2.1vw,30px)/1.25 Anton,Impact,sans-serif!important;text-transform:uppercase;letter-spacing:.01em;max-width:40ch!important}</style>
-<section class="intro">
-  <p class="l rv" style="line-height:1.05">moi, c'est marie<br><em>et ses boucles.</em></p>
-  <div class="me rv"><img src="moi-intro.jpg?v=4" alt="Marie Peillon souriante, cheveux bouclés, la main avec ses bagues contre le menton"></div>
-  <p class="it rv"><em>Ensoleillées</em>, <em>iodées</em>, <em>trempées</em> ou <em>décoiffées</em>, entre une enfance au <em>Gabon</em> et au <em>Maroc</em>, et l'air des montagnes, en moto ou en rando. Ce regard curieux sur les lieux, les gens et les cultures, j'essaie de le transmettre à travers mes <em>photos</em>.</p>
-</section>
-
 <style>
 .menu{background:var(--night);color:#fff;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:70px 0 30px;text-align:center;border-top:1px solid #222}
 .menu .tip{font-size:13px;letter-spacing:.14em;color:#8a8a8a;margin:0 0 20px}
@@ -140,11 +134,30 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
 @media(max-width:860px){.ab .duo{width:min(320px,86vw);margin-top:20px}}
 @media(max-width:860px){.ab .g{grid-template-columns:1fr}.ab .pl{max-width:260px}}
 </style>
+<style id="ab-v3">
+body .ab .g{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px)}
+body .ab h2{margin:0;font-size:clamp(40px,5vw,80px);white-space:nowrap}
+.ab-lead{margin:18px 0 0;font:400 clamp(28px,3.2vw,48px)/1 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff}
+.ab-lead em{font-style:normal;color:var(--pink)}
+.ab-it{margin:16px 0 0;font:400 clamp(16px,1.35vw,20px)/1.3 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;max-width:44ch;color:#fff}
+.ab-it em{font-style:normal;color:var(--pink)}
+body .ab .ab-txt p.t{max-width:44ch;margin-top:18px}
+body .ab .tps3{width:min(480px,100%);aspect-ratio:1/1.12}
+body .ab .tps3 .tp{width:50%}
+body .ab .tps3 .t3a{left:0;top:0;right:auto;bottom:auto;transform:rotate(-5deg);z-index:1}
+body .ab .tps3 .t3b{right:0;top:12%;left:auto;bottom:auto;transform:rotate(5deg);z-index:2}
+body .ab .tps3 .t3c{left:24%;bottom:0;top:auto;right:auto;transform:rotate(-2deg);z-index:3}
+@media(max-width:860px){body .ab .g{grid-template-columns:1fr}body .ab h2{font-size:clamp(34px,10vw,56px)}body .ab .tps3{width:min(330px,86vw);margin-top:30px}}
+</style>
 <section class="ab" id="apropos"><div class="band" aria-hidden="true"><span>2026</span><span>Portfolio</span><span>Marie Peillon</span></div><div class="wrap g">
-  <div class="rv"><h2>À propos<br>de moi</h2><p class="t">En 3e année de double licence Économie-Gestion &amp; Langues étrangères appliquées, je suis animée par la photographie, les sports outdoor, la multiculturalité et les voyages.</p><p class="t">Ce que j'aime comprendre : l'identité et l'image des marques. Ce que j'aime faire : raconter des histoires en images, à travers ma façon d'observer ce qui m'entoure, et apprendre de nouvelles langues.</p></div>
-  <div class="tps rv">
-    <figure class="tp rose"><span class="tpi"><img src="lignes-miroir.jpg" alt="Marie Peillon qui se photographie dans un miroir brisé aux reflets violets"><i class="t1"></i><i class="t2"></i></span></figure>
-    <figure class="tp bx"><span class="tpi"><img src="moi-chili.jpg" alt="Marie Peillon souriante, drapeau chilien sur les épaules"><i class="t1"></i><i class="t2"></i></span></figure>
+  <div class="rv ab-txt"><h2>À propos de moi</h2>
+    <p class="ab-lead">moi, c'est marie <em>et ses boucles.</em></p>
+    <p class="ab-it"><em>Ensoleillées</em>, <em>iodées</em>, <em>trempées</em> ou <em>décoiffées</em>, entre une enfance au <em>Gabon</em> et au <em>Maroc</em>, et l'air des montagnes, en moto ou en rando. Ce regard curieux sur les lieux, les gens et les cultures, j'essaie de le transmettre à travers mes <em>photos</em>.</p>
+    <p class="t">En 3e année de double licence Économie-Gestion &amp; Langues étrangères appliquées, je suis animée par la photographie, les sports outdoor, la multiculturalité et les voyages.</p><p class="t">Ce que j'aime comprendre : l'identité et l'image des marques. Ce que j'aime faire : raconter des histoires en images, à travers ma façon d'observer ce qui m'entoure, et apprendre de nouvelles langues.</p></div>
+  <div class="tps tps3 rv">
+    <figure class="tp rose t3a"><span class="tpi"><img src="moi-intro.jpg?v=4" alt="Marie Peillon souriante, cheveux bouclés, la main avec ses bagues contre le menton"><i class="t1"></i><i class="t2"></i></span></figure>
+    <figure class="tp bx t3b"><span class="tpi"><img src="lignes-miroir.jpg" alt="Marie Peillon qui se photographie dans un miroir brisé aux reflets violets"><i class="t1"></i><i class="t2"></i></span></figure>
+    <figure class="tp rose t3c"><span class="tpi"><img src="moi-chili.jpg" alt="Marie Peillon souriante, drapeau chilien sur les épaules"><i class="t1"></i><i class="t2"></i></span></figure>
   </div>
 </div></section>
 
@@ -814,12 +827,12 @@ if(document.readyState==='complete')setTimeout(init,300);else addEventListener('
 })();
 </script>
 <style id="alt2">
-body .front,body .menu{background:var(--bx)!important}
-body .intro,body .ab{background:#111!important}
-body .ph.pg,body .pg-top{background:var(--bx)!important}
-body #ph-bleu,body #ph-provencal,body #ph-pierre,body #ph-portraits{background:#111!important}
-body #ph-neige,body #ph-doree,body #ph-rue,body #ph-nb{background:var(--bx)!important}
-body .proj{background:#111!important}body .pom{background:var(--bx)!important}body .bjr{background:#111!important}body .ct{background:var(--bx)!important}
+body .front,body .ab{background:var(--bx)!important}
+body .menu{background:#111!important}
+body .ph.pg,body .pg-top{background:#111!important}
+body #ph-bleu,body #ph-provencal,body #ph-pierre,body #ph-portraits{background:var(--bx)!important}
+body #ph-neige,body #ph-doree,body #ph-rue,body #ph-nb{background:#111!important}
+body .proj{background:var(--bx)!important}body .pom{background:#111!important}body .bjr{background:var(--bx)!important}body .ct{background:#111!important}
 body .ct h2{color:var(--pink)}
 body .pom{overflow-x:clip}
 </style>
