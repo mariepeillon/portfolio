@@ -844,20 +844,20 @@ function drawOne(g){
     const gr=g.getBoundingClientRect(),pr=pinEl.getBoundingClientRect(),vh=innerHeight/100;
     const F=[...g.querySelectorAll(':scope>figure')].map(f=>{const r=(f.querySelector('img')||f).getBoundingClientRect();return{x:r.left-gr.left+r.width/2,t:r.top-gr.top,w:r.width}}).filter(f=>f.w>4);
     if(!F.length)return;
-    const minT=Math.min(...F.map(f=>f.t)),topLim=pr.top-gr.top+12;
-    const ry=Math.max(topLim,minT-Math.max(26,3.5*vh));
+    const minT=Math.min(...F.map(f=>f.t)),topLim=pr.top-gr.top+14;
+    const ry=Math.max(topLim,minT-Math.max(48,5.5*vh));
     const key=Math.round(ry)+'|'+F.map(f=>Math.round(f.x)+','+Math.round(f.t)).join(';');
     if(o.dataset.k===key)return;o.dataset.k=key;
-    const W=g.scrollWidth+innerWidth;
-    let d=`M${-innerWidth} ${ry.toFixed(1)}`,px=-innerWidth;
-    F.forEach(f=>{const mx=(px+f.x)/2,sag=Math.min(30,Math.abs(f.x-px)*.05);d+=` Q${mx.toFixed(1)} ${(ry+sag*2).toFixed(1)} ${f.x.toFixed(1)} ${ry.toFixed(1)}`;px=f.x});
-    d+=` Q${((px+W)/2).toFixed(1)} ${(ry+60).toFixed(1)} ${W} ${ry.toFixed(1)}`;
+    const id='m'+([...document.querySelectorAll('.gl')].indexOf(o));
+    const x0=-innerWidth,x1=g.scrollWidth+innerWidth,R=ry.toFixed(1);
     let el='';
-    F.forEach(f=>{const gap=f.t-ry;
-      if(gap<60){el+=pin(f.x,ry-14,Math.max(44,gap+32))}
-      else{el+=`<line x1="${f.x.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${f.x.toFixed(1)}" y2="${(f.t+6).toFixed(1)}" stroke="#cdb894" stroke-width="1.4"/><circle cx="${f.x.toFixed(1)}" cy="${ry.toFixed(1)}" r="3.2" fill="#b49a74"/>`+pin(f.x,f.t-16,36)}
+    F.forEach(f=>{const x=f.x.toFixed(1),kt=f.t-17;
+      el+=`<circle cx="${x}" cy="${R}" r="7.5" fill="none" stroke="url(#${id}v)" stroke-width="2.4"/>`
+        +`<line x1="${x}" y1="${(ry+7).toFixed(1)}" x2="${x}" y2="${(kt-6).toFixed(1)}" stroke="#a9a9a9" stroke-width="1.6"/>`
+        +`<circle cx="${x}" cy="${(kt).toFixed(1)}" r="7" fill="url(#${id}k)" stroke="#555" stroke-width=".8"/><circle cx="${x}" cy="${kt.toFixed(1)}" r="3" fill="none" stroke="#e8e8e8" stroke-width=".9" opacity=".8"/>`
+        +`<path d="M${(f.x-8).toFixed(1)} ${(kt+5).toFixed(1)}h16l-1.5 ${(f.t+9-kt-5).toFixed(1)}h-13z" fill="url(#${id}v)" stroke="#555" stroke-width=".7"/>`;
     });
-    o.innerHTML=`<svg width="1" height="1"><path d="${d}" fill="none" stroke="#9c8462" stroke-width="3.2" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#c9b48e" stroke-width="1.4" stroke-dasharray="3 4"/>${el}</svg>`;
+    o.innerHTML=`<svg width="1" height="1"><defs><linearGradient id="${id}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3a3a3"/><stop offset=".35" stop-color="#4a4a4a"/><stop offset="1" stop-color="#1c1c1c"/></linearGradient><linearGradient id="${id}v" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d7d7d"/><stop offset=".45" stop-color="#e2e2e2"/><stop offset="1" stop-color="#6a6a6a"/></linearGradient><radialGradient id="${id}k" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#f2f2f2"/><stop offset=".55" stop-color="#9a9a9a"/><stop offset="1" stop-color="#4a4a4a"/></radialGradient></defs><rect x="${x0}" y="${(ry-5).toFixed(1)}" width="${x1-x0}" height="10" rx="5" fill="url(#${id}r)"/><rect x="${x0}" y="${(ry-3.6).toFixed(1)}" width="${x1-x0}" height="1.2" fill="#9a9a9a" opacity=".55"/>${el}</svg>`;
 }
 const G=()=>[...document.querySelectorAll('.pg-cat .hs .pg-grid')];
 function draw(force){G().forEach(g=>{const p=g.closest('.hs-pin');if(!p)return;const r=p.getBoundingClientRect();if(force||(r.bottom>-50&&r.top<innerHeight+50)){if(force){const o=g.querySelector(':scope>.gl');if(o)o.dataset.k=''}drawOne(g)}})}
