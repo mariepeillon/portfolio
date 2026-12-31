@@ -455,53 +455,64 @@ html{scroll-padding-top:60px;scroll-behavior:smooth}
 @font-face{font-family:"Bricolage";src:url(Bricolage800.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"DM Mono";src:url(DMMono500.woff2) format("woff2");font-weight:500;font-display:swap}
 </style>
+<style id="bjr-v3">
+.bj-van{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,56px)}
+.bj-vtx b{display:block;font:400 clamp(28px,3vw,40px)/1.1 "Instrument Serif",serif;font-style:italic;color:#fff;margin-bottom:14px}
+.bj-vtx p{margin:0 0 12px;font-size:17px;line-height:1.55;color:#d9cfc8;max-width:44ch}
+.mk small{font-size:.8em;opacity:.7;text-transform:none}
+.mk+.bj-brief{margin-top:0}
+@media(max-width:820px){.bj-van{grid-template-columns:1fr}}
+</style>
 <section class="bjr" id="bonjour"><div class="wrap">
   <div class="bj-top">
     <div class="rv">
       <span class="pnum" aria-hidden="true">02</span>
       <h2>Mon projet <span>entrepreneurial</span></h2>
-      <p class="tx"><b>bonjour</b>, un coffee truck itinérant qui fait voyager par le goût.</p>
-      <p class="tx">J'ai grandi entre plusieurs cultures, et j'ai envie de partager la mienne. Tout le monde ne peut pas s'offrir un voyage en France : alors j'apporte un petit bout de France, simple et accessible, là où sont les gens.</p>
+      <p class="tx"><b>bonjour</b>, un coffee truck itinérant qui fait goûter la France, partout où il passe.</p>
+      <p class="tx">J'ai eu la chance de grandir entre plusieurs cultures, dans des pays différents. Au Chili, on me le rappelait souvent : je suis une Française au Chili. Je me suis imprégnée de la culture chilienne, mais je reste française. bonjour, c'est ce mélange : apporter un petit bout de France là où sont les gens, et faire découvrir une partie de moi aux autres parties de mon cœur.</p>
       <p class="mnote">Projet personnel · en cours de développement</p>
     </div>
-    <div class="bj-logo rv" role="img" aria-label="Logo bonjour Pichilemu">
+    <div class="bj-logo rv" role="img" aria-label="Logo bonjour Chile">
       <span class="bj-word">bonjour</span>
-      <span class="bj-pill"><svg width="16" height="22" viewBox="0 0 18 24" aria-hidden="true"><path d="M 9,23 C 9,23 1,14 1,8.5 C 1,4 4.6,1 9,1 C 13.4,1 17,4 17,8.5 C 17,14 9,23 9,23 Z" fill="#e8412c"></path><circle cx="9" cy="8.5" r="3" fill="#fff3e2"></circle></svg>Pichilemu</span>
+      <span class="bj-pill"><svg width="16" height="22" viewBox="0 0 18 24" aria-hidden="true"><path d="M 9,23 C 9,23 1,14 1,8.5 C 1,4 4.6,1 9,1 C 13.4,1 17,4 17,8.5 C 17,14 9,23 9,23 Z" fill="#e8412c"></path><circle cx="9" cy="8.5" r="3" fill="#fff3e2"></circle></svg>Chile</span>
       <span class="bj-sub">café · pâtisserie · glaces</span>
     </div>
   </div>
 
   <ol class="bj-brief bj-3 rv">
-    <li><b>Une carte courte</b><span>Trois pâtisseries françaises, du bon café, et c'est tout. Peu de choses, mais parfaites.</span></li>
-    <li><b>Des glaces d'ici</b><span>Des parfums qui changent selon la région : calafate en Patagonie, merkén ou lúcuma ailleurs. Une rencontre entre la France et le Chili.</span></li>
-    <li><b>Un camion qui bouge</b><span>De Pichilemu aux marchés de Santiago, le camion va là où sont les gens, au fil des saisons.</span></li>
+    <li><b>Une carte courte</b><span>Des pâtisseries françaises et des boissons simples. Peu de choses, mais bien faites.</span></li>
+    <li><b>Des glaces d'ici</b><span>Des parfums qui s'adaptent à la région où je suis, avec les produits locaux. Une rencontre entre la France et le pays qui m'accueille.</span></li>
+    <li><b>Un camion qui bouge</b><span>Un van tout-en-un, que je conduis moi-même, pour aller là où sont les gens.</span></li>
   </ol>
 
-  <p class="mk rv">Un nom pour chaque ville</p>
+  <p class="mk rv">Un nom, un pays</p>
   <div class="bj-sys rv">
-    <div class="bj-mini"><span class="bj-word">bonjour</span><span class="bj-pill">Pichilemu</span></div>
-    <div class="bj-mini"><span class="bj-word">bonjour</span><span class="bj-pill">Valparaíso</span></div>
-    <p>« bonjour » ne change jamais : c'est la signature française. Seul le nom de la ville change, à chaque étape du voyage.</p>
+    <div class="bj-mini"><span class="bj-word">bonjour</span><span class="bj-pill">Chile</span></div>
+    <div class="bj-mini"><span class="bj-word">bonjour</span><span class="bj-pill">Brasil</span></div>
+    <p>« bonjour » est peint sur le camion : c'est la signature française, elle ne change jamais. Le pays est sur une plaque amovible, que je change quand je passe la frontière.</p>
   </div>
 
   <p class="mk rv">Le camion</p>
   <div class="bj-van">
-    <figure class="rv"><img src="bonjour-remorque.jpg" alt="Remorque café rouge cerise au logo bonjour, avec vitrine de pâtisseries et glaces, dans une rue de Santiago" loading="lazy"><figcaption><b>La remorque, pour démarrer</b><span>Facile à poser sur un marché ou une plage, et fabriquée sur mesure au Chili.</span></figcaption></figure>
-    <figure class="rv"><img src="bonjour-typeh.jpg" alt="Citroën Type H rouge cerise transformé en coffee truck bonjour, comptoir ouvert sur le trottoir" loading="lazy"><figcaption><b>Le Citroën Type H, pour plus tard</b><span>L'icône du café à la française, pour les événements.</span></figcaption></figure>
+    <figure class="rv"><img src="bonjour-typeh.jpg" alt="Citroën Type H rouge cerise transformé en coffee truck bonjour, comptoir ouvert sur le trottoir" loading="lazy"></figure>
+    <div class="bj-vtx rv"><b>Un van tout-en-un</b><p>Je veux un camion que je conduis moi-même et que j'emmène partout : la vitrine, la machine à café et la machine à glace sont à bord. J'arrive, j'ouvre le comptoir, et le café est prêt.</p><p>L'esprit du Citroën Type H, l'icône du café à la française.</p></div>
   </div>
   <p class="bj-calc rv">Visuels générés par IA, à partir de mon logo et de mon concept.</p>
 
-  <p class="mk rv">La carte</p>
+  <p class="mk rv">La carte <small>· en cours de création</small></p>
   <div class="bj-menu bj-m3 rv">
-    <div><h4>Pâtisseries</h4><ul><li>Croissant</li><li>Éclair au chocolat</li><li>Macaron</li></ul></div>
-    <div><h4>Boissons</h4><ul><li>Espresso &amp; latte</li><li>Thé</li><li>Matcha</li></ul></div>
-    <div><h4>Glaces d'ici</h4><ul><li>Calafate, la baie de Patagonie</li><li>Merkén, le piment fumé mapuche</li><li>Lúcuma, le fruit préféré des Chiliens</li></ul></div>
+    <div><h4>Pâtisseries françaises</h4><ul><li>Croissant</li><li>Éclair au chocolat</li><li>Macarons</li></ul></div>
+    <div><h4>Boissons</h4><ul><li>Café</li><li>Thé</li></ul></div>
+    <div><h4>Glaces selon la région</h4><ul><li>Merkén, partout au Chili</li><li>Calafate, en Patagonie</li><li>Raisin, près des vignes</li></ul></div>
   </div>
+  <p class="bj-calc rv">Et pourquoi pas du salé, avec les produits locaux de chaque région.</p>
 
-  <div class="bj-why rv">
-    <b>11 kg</b>
-    <p>de glace par personne et par an : les Chiliens sont les plus gros consommateurs de glace d'Amérique latine, et parmi les plus gros mangeurs de pain au monde. La boulangerie et la glace : exactement ce que propose bonjour.</p>
-  </div>
+  <p class="mk rv">Pourquoi commencer au Chili</p>
+  <ol class="bj-brief bj-3 rv">
+    <li><b>J'y ai vécu</b><span>C'est là que j'étais, c'est là que l'idée est née.</span></li>
+    <li><b>Je connais les régions</b><span>Leurs produits, leurs saisons, et les endroits où passer.</span></li>
+    <li><b>Les Chiliens aiment le sucré</b><span>Ils adorent les glaces et les pâtisseries françaises.</span></li>
+  </ol>
 </div></section>
 
 <style>
