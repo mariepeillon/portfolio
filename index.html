@@ -845,28 +845,31 @@ function drawOne(g){
     const F=[...g.querySelectorAll(':scope>figure')].map(f=>{const r=(f.querySelector('img')||f).getBoundingClientRect();return{x:r.left-gr.left+r.width/2,t:r.top-gr.top,w:r.width}}).filter(f=>f.w>4);
     if(!F.length)return;
     const minT=Math.min(...F.map(f=>f.t)),topLim=pr.top-gr.top+10;
-    const ry=Math.max(topLim,minT-22);
+    const ry=Math.max(topLim,minT-42);
     const key=Math.round(ry)+'|'+F.map(f=>Math.round(f.x)+','+Math.round(f.t)).join(';');
     if(o.dataset.k===key)return;o.dataset.k=key;
     const x0=-innerWidth,x1=g.scrollWidth+innerWidth;
     /* fil fin, tiré vers le bas par le poids de chaque photo */
-    const P=F.map(f=>({x:f.x,y:Math.min(ry,f.t-22)+(f.t-22>ry+2?5:0)}));
+    const P=F.map(f=>({x:f.x,y:Math.min(ry,f.t-38)+(f.t-38>ry+2?5:0)}));
     const ay=ry-Math.max(22,innerHeight*.03);
     let d=`M${x0} ${ay.toFixed(1)}`,px=x0,py=ay;
     P.forEach(q=>{const dx=q.x-px;d+=` Q${((px+q.x)/2).toFixed(1)} ${(Math.min(py,q.y)-Math.min(10,dx*.012)).toFixed(1)} ${q.x.toFixed(1)} ${q.y.toFixed(1)}`;px=q.x;py=q.y});
     d+=` Q${((px+x1)/2).toFixed(1)} ${(ay-6).toFixed(1)} ${x1} ${ay.toFixed(1)}`;
-    let el='';
-    F.forEach((f,i)=>{const x=f.x,t=f.t,hy=P[i].y,top=t-17,a=(i%2?1:-1)*1.5;
-      const L=n=>n.toFixed(1);
-      if(t-22-hy>2)el+=`<path d="M${L(x)} ${L(hy)} L${L(x)} ${L(top)}" stroke="rgba(235,235,235,.55)" stroke-width="1"/>`;
-      el+=`<g transform="rotate(${a} ${L(x)} ${L(t)})">`
-        +`<path d="M${L(x-9)} ${L(t-4)} L${L(x-3.2)} ${L(top)} M${L(x+9)} ${L(t-4)} L${L(x+3.2)} ${L(top)} M${L(x-3.2)} ${L(top)} Q${L(x)} ${L(top-4)} ${L(x+3.2)} ${L(top)}" fill="none" stroke="#d6d6d6" stroke-width="1.5" stroke-linecap="round"/>`
-        +`<path d="M${L(x-11)} ${L(t-6)} L${L(x+11)} ${L(t-6)} L${L(x+9.5)} ${L(t+7)} L${L(x-9.5)} ${L(t+7)} Z" fill="#232323"/>`
-        +`<path d="M${L(x-11)} ${L(t-6)} L${L(x+11)} ${L(t-6)} L${L(x+10.6)} ${L(t-3)} L${L(x-10.6)} ${L(t-3)} Z" fill="#5c5c5c"/>`
-        +`<path d="M${L(x-9.5)} ${L(t+7)} L${L(x+9.5)} ${L(t+7)}" stroke="#0c0c0c" stroke-width="1"/>`
-        +`<circle cx="${L(x-9)}" cy="${L(t-4.5)}" r="1.3" fill="#e5e5e5"/><circle cx="${L(x+9)}" cy="${L(t-4.5)}" r="1.3" fill="#e5e5e5"/></g>`;
+    let el='';const L=n=>n.toFixed(1),U='u'+Math.random().toString(36).slice(2,7);
+    F.forEach((f,i)=>{const x=f.x,t=f.t,hy=P[i].y,top=t-38,an=(i%2?1:-1)*(1.2+(i%3)*.6);
+      if(top-hy>2)el+=`<path d="M${L(x)} ${L(hy)} L${L(x)} ${L(top+1)}" stroke="rgba(235,235,235,.6)" stroke-width="1"/>`;
+      const H=`M${L(x-11)} ${L(t-7)} L${L(x-4.2)} ${L(t-25)} C${L(x-9)} ${L(t-30)} ${L(x-7.5)} ${L(top)} ${L(x)} ${L(top)} C${L(x+7.5)} ${L(top)} ${L(x+9)} ${L(t-30)} ${L(x+4.2)} ${L(t-25)} L${L(x+11)} ${L(t-7)}`;
+      el+=`<g transform="rotate(${an.toFixed(1)} ${L(x)} ${L(top)})">`
+        +`<path d="${H}" fill="none" stroke="#5f5a55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`
+        +`<path d="${H}" fill="none" stroke="url(#${U}w)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`
+        +`<path d="M${L(x-12.5)} ${L(t-10)} L${L(x+12.5)} ${L(t-10)} L${L(x+15)} ${L(t+5)} L${L(x-15)} ${L(t+5)} Z" fill="url(#${U}b)"/>`
+        +`<path d="M${L(x-12.5)} ${L(t-10)} L${L(x+12.5)} ${L(t-10)} L${L(x+13)} ${L(t-7.5)} L${L(x-13)} ${L(t-7.5)} Z" fill="#3c3c3c"/>`
+        +`<path d="M${L(x-6)} ${L(t-9)} L${L(x+1)} ${L(t-9)} L${L(x-4)} ${L(t+4)} L${L(x-11)} ${L(t+4)} Z" fill="rgba(255,255,255,.13)"/>`
+        +`<rect x="${L(x-15.5)}" y="${L(t+4)}" width="31" height="4.2" rx="2.1" fill="#0d0d0d"/><rect x="${L(x-14.5)}" y="${L(t+4.6)}" width="29" height="1.1" rx=".5" fill="#6d6d6d"/>`
+        +`<circle cx="${L(x-11)}" cy="${L(t-7.3)}" r="1.2" fill="#cfcac4"/><circle cx="${L(x+11)}" cy="${L(t-7.3)}" r="1.2" fill="#cfcac4"/></g>`;
     });
-    o.innerHTML=`<svg width="1" height="1"><path d="${d}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2.2" transform="translate(0 3)"/><path d="${d}" fill="none" stroke="#e9e6e1" stroke-width="1.1"/>${el}</svg>`;
+    const DEF=`<defs><linearGradient id="${U}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f3ee"/><stop offset=".5" stop-color="#c9c1b8"/><stop offset="1" stop-color="#f2ede6"/></linearGradient><linearGradient id="${U}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e2e2e"/><stop offset=".6" stop-color="#121212"/><stop offset="1" stop-color="#050505"/></linearGradient></defs>`;
+    o.innerHTML=`<svg width="1" height="1">${DEF}<path d="${d}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2.2" transform="translate(0 3)"/><path d="${d}" fill="none" stroke="#e9e6e1" stroke-width="1.1"/>${el}</svg>`;
 }
 const G=()=>[...document.querySelectorAll('.pg-cat .hs .pg-grid')];
 function draw(force){G().forEach(g=>{const p=g.closest('.hs-pin');if(!p)return;const r=p.getBoundingClientRect();if(force||(r.bottom>-50&&r.top<innerHeight+50)){if(force){const o=g.querySelector(':scope>.gl');if(o)o.dataset.k=''}drawOne(g)}})}
@@ -875,6 +878,7 @@ let to;const later=()=>{clearTimeout(to);to=setTimeout(()=>draw(true),150)};
 addEventListener('load',()=>draw(true));addEventListener('resize',later);
 document.querySelectorAll('.pg-cat .hs img').forEach(i=>i.addEventListener('load',later));
 setTimeout(()=>draw(true),400);
+if(/(^|[?&#])edit\b/.test(location.search.slice(1)+'&'+location.hash.slice(1)))setInterval(()=>draw(),250);
 })();
 </script>
 </body>
